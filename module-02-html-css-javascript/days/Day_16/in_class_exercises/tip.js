@@ -1,6 +1,6 @@
 
 let Bill = "200";
-let partySize = 2;
+let partySize = 3;
 let paymentMethod = "CBE Birr"; 
 
 let bill = Number(Bill);
