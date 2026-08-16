@@ -1,6 +1,3 @@
-/* =========================================================
-   EXERCISE 1: CSS Variables (:root) & Styled Button
-   ========================================================= */
 :root {
   --primary-color: #657ABE;
   --secondary-color: #000006;
@@ -19,10 +16,7 @@
   cursor: pointer;
 }
 
-/* =========================================================
-   EXERCISE 2: Box Model Comparison
-   ========================================================= */
-/* Rendered width = 300px + 24px(left) + 24px(right) + 2px(left) + 2px(right) = 352px total */
+
 .card-content-box {
   box-sizing: content-box;
   width: 300px;
@@ -32,7 +26,7 @@
   margin-bottom: 20px;
 }
 
-/* Rendered width = Exactly 300px total */
+
 .card-border-box {
   box-sizing: border-box;
   width: 300px;
@@ -42,24 +36,19 @@
   margin-bottom: 20px;
 }
 
-/* =========================================================
-   EXERCISE 3: Specificity Rules
-   ========================================================= */
+
 p {
-  color: red; /* Specificity Score: (0, 0, 1) - Element selector */
+  color: red; 
 }
 
 .text-sample {
-  color: green; /* Specificity Score: (0, 1, 0) - Class selector */
+  color: green; 
 }
 
 #unique-text {
-  color: blue; /* Specificity Score: (1, 0, 0) - ID selector (WINS) */
+  color: blue; 
 }
 
-/* =========================================================
-   EXERCISE 4: Ethiopian Airlines Schedule Table
-   ========================================================= */
 .flight-table {
   width: 100%;
   max-width: 600px;
@@ -69,14 +58,14 @@ p {
 }
 
 .flight-table th {
-  background-color: #006b3f; /* Dark Green header */
+  background-color: #006b3f;
   color: white;
   padding: 12px;
   text-align: left;
 }
 
 .flight-table td {
-  padding: 12px; /* Comfortable padding */
+  padding: 12px; 
   border-bottom: 1px solid #ddd;
 }
 
@@ -85,14 +74,8 @@ p {
   background-color: #f2f2f2;
 }
 
-/* =========================================================
-   EXERCISE 5: Color Conversions & Lightness Hover
-   ========================================================= */
-/* Original Hex Palette:
-   1. Red:   #FF0000 -> rgb(255, 0, 0)   -> hsl(0, 100%, 50%)
-   2. Green: #00FF00 -> rgb(0, 255, 0)   -> hsl(120, 100%, 50%)
-   3. Blue:  #0000FF -> rgb(0, 0, 255) -> hsl(240, 100%, 50%)
-*/
+
+
 
 .color-box {
   display: inline-block;
@@ -105,26 +88,26 @@ p {
   transition: background-color 0.3s ease;
 }
 
-/* Red Box */
+
 .box-red {
   background-color: hsl(0, 100%, 50%);
 }
 .box-red:hover {
-  background-color: hsl(0, 100%, 70%); /* Lightness increased from 50% to 70% */
+  background-color: hsl(0, 100%, 70%); 
 }
 
-/* Green Box */
+
 .box-green {
   background-color: hsl(120, 100%, 50%);
 }
 .box-green:hover {
-  background-color: hsl(120, 100%, 70%); /* Lightness increased from 50% to 70% */
+  background-color: hsl(120, 100%, 70%); 
 }
 
-/* Blue Box */
+
 .box-blue {
   background-color: hsl(240, 100%, 50%);
 }
 .box-blue:hover {
-  background-color: hsl(240, 100%, 70%); /* Lightness increased from 50% to 70% */
+  background-color: hsl(240, 100%, 70%); 
 }
