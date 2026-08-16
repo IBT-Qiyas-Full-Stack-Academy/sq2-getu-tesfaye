@@ -1,5 +1,5 @@
 
-function createLoyaltyAccount(initialBalance = 10) {
+function createLoyaltyAccount(initialBalance = 0) {
   let pointsBalance = initialBalance;
 
   const standardRule = (amount) => Math.floor(amount / 10);
