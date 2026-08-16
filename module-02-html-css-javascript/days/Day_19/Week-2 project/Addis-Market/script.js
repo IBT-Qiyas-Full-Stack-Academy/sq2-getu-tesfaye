@@ -1,189 +1,105 @@
 
+let items = [
+  { id: 1, name: "HP Laptop", price: 45000, category: "Laptops", bought: true },
+  { id: 2, name: "Toshiba Laptop", price: 35000, category: "Laptops", bought: true },
+  { id: 3, name: "Samsung Phone", price: 28000, category: "Smartphones", bought: true },
+  { id: 4, name: "Tecno Phone", price: 12000, category: "Smartphones", bought: false },
+  { id: 5, name: "Apple iPhone", price: 85000, category: "Smartphones", bought: false },
+  { id: 6, name: "Memory Card", price: 350, category: "Accessories", bought: false },
+  { id: 7, name: "32GB Flash Drive", price: 350, category: "Accessories", bought: false }
+];
 
+// DOM elements
+const itemForm = document.getElementById("item-form");
+const nameInput = document.getElementById("item-name");
+const priceInput = document.getElementById("item-price");
+const categorySelect = document.getElementById("item-category");
+const itemList = document.getElementById("item-list");
+const remainingCountEl = document.getElementById("remaining-count");
+const totalPriceEl = document.getElementById("total-price");
 
-const form = document.getElementById("form");
-const nameInput = document.getElementById("name");
-const priceInput = document.getElementById("price");
-const list = document.getElementById("list");
-const totalText = document.getElementById("total");
-const error = document.getElementById("error");
+// Render items on screen
+function renderItems() {
+  itemList.innerHTML = "";
 
+  items.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = `item-card ${item.bought ? "bought" : ""}`;
 
+    li.innerHTML = `
+      <div class="item-info">
+        <div class="item-icon-box"></div>
+        <div class="item-details">
+          <div class="item-title">${item.name}</div>
+          <div class="item-category">${item.category}</div>
+        </div>
+      </div>
+      <div class="item-actions">
+        <span class="item-price">${item.price.toLocaleString()} ETB</span>
+        <button class="btn-status ${item.bought ? 'undo' : ''}" onclick="toggleBought(${item.id})">
+          ${item.bought ? "Undo" : "Bought"}
+        </button>
+        <button class="btn-delete" onclick="deleteItem(${item.id})">Delete</button>
+      </div>
+    `;
 
+    itemList.appendChild(li);
+  });
 
-let total = 0;
+  updateSummary();
+}
 
+// Add new item
+itemForm.addEventListener("submit", (e) => {
+  e.preventDefault();
 
-form.addEventListener("submit", function(event) {
+  const name = nameInput.value.trim();
+  const price = parseFloat(priceInput.value);
+  const category = categorySelect.value;
 
-  
-    event.preventDefault();
+  if (name && !isNaN(price)) {
+    const newItem = {
+      id: Date.now(),
+      name: name,
+      price: price,
+      category: category,
+      bought: false
+    };
 
-    const name = nameInput.value.trim();
+    items.push(newItem);
+    renderItems();
 
-    const price = Number(priceInput.value);
-
-
-    if (name === "" || price <= 0) {
-
-        error.textContent = "Please enter an item and a valid price.";
-
-        return;
-    }
-    error.textContent = "";
-
-
-    
-
-    
-    const item = document.createElement("li");
-
-    item.classList.add("item");
-
-    item.dataset.price = price;
-
-
-  
-    const itemInfo = document.createElement("div");
-    itemInfo.classList.add("item-info");
-
-    const itemName = document.createElement("span");
-    itemName.classList.add("item-name");
-
-    itemName.textContent = name;
-
-    const itemPrice = document.createElement("span");
-    itemPrice.classList.add("item-price");
-
-    itemPrice.textContent = price.toFixed(2) + " ETB";
-
-    itemInfo.append(itemName, itemPrice);
-
-    const buttons = document.createElement("div");
-    buttons.classList.add("buttons")
-
-    const buyButton = document.createElement("button");
-    buyButton.textContent = "Bought";
-    buyButton.classList.add("buy-button");
-
-    buyButton.type = "button";
-
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
-    deleteButton.classList.add("delete-button");
-
-    deleteButton.type = "button";
-
-
-    
-
-    buttons.append(buyButton, deleteButton);
-
-    item.append(itemInfo, buttons);
-
-    list.append(item)
-
-    total = total + price;
-
-    totalText.textContent = total.toFixed(2);
-
-
+    // Reset input fields
     nameInput.value = "";
-
     priceInput.value = "";
-
+  }
 });
 
-
-
-
-
-list.addEventListener("click", function(event) {
-
-
-    const button = event.target.closest("button");
-
-
-    if (!button) {
-        return;
+// Toggle bought/undo status
+function toggleBought(id) {
+  items = items.map((item) => {
+    if (item.id === id) {
+      return { ...item, bought: !item.bought };
     }
+    return item;
+  });
+  renderItems();
+}
+
+// Delete item
+function deleteItem(id) {
+  items = items.filter((item) => item.id !== id);
+  renderItems();
+}
 
 
-    const item = button.closest(".item");
+function updateSummary() {
+  const remainingCount = items.filter((item) => !item.bought).length;
+  const totalPrice = items.reduce((sum, item) => sum + item.price, 0);
 
+  remainingCountEl.textContent = `${remainingCount} remaining`;
+  totalPriceEl.textContent = `Total: ${totalPrice.toLocaleString()} ETB`;
+}
 
-    if (button.textContent === "Bought") {
-
-        item.classList.toggle("bought");
-
-
-        if (item.classList.contains("bought")) {
-
-            button.textContent = "Unbuy";
-
-        } else {
-
-            button.textContent = "Bought";
-        }
-    }
-
-
-  
-
-    if (button.textContent === "Delete") {
-
-        const price = Number(item.dataset.price);
-
-
-        
-        total = total - price;
-
-
-        totalText.textContent = total.toFixed(2);
-
-
-        item.remove();
-    }
-
-});
-
-
-
-
-const usernameInput = document.getElementById("username");
-const passwordInput = document.getElementById("password");
-const loginButton = document.getElementById("loginButton");
-const loginError = document.getElementById("loginError");
-const loginPage = document.getElementById("loginPage");
-
-
-
-loginButton.addEventListener("click", function () {
-
-    
-    const username = usernameInput.value.trim();
-    const password = passwordInput.value;
-
-
-    
-    if (username === "Getu" && password === "1234") {
-
-        
-        loginError.textContent = "Login successful!";
-
-        loginError.style.color = "green";
-
-
-        
-        loginPage.style.display = "none";
-
-
-    } else {
-
-        
-        loginError.textContent = "Wrong username or password.";
-
-        loginError.style.color = "red";
-    }
-
-});
+// Initial render
+renderItems();
