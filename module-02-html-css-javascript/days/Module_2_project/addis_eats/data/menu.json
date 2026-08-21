@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "name": "Doro Wat",
+    "description": "A spicy and rich traditional chicken stew",
+    "price": 250,
+    "category": "Dinner",
+    "image": "data/images/DORO.jpg",
+    "ingredients": ["Chicken", "Berbere", "Onions", "Injera", "Garlic", "Ginger"]
+  },
+  {
+    "id": 2,
+    "name": "Tibs",
+    "description": "Sautéed tender cubes of beef pan-fried in butter",
+    "price": 450,
+    "category": "Dinner",
+    "image": "data/images/TIBSS.jpg",
+    "ingredients": ["Beef", "Bell Peppers", "Onions", "Rosemary", "Butter", "Garlic"]
+  },
+  {
+    "id": 3,
+    "name": "Shiro Wat",
+    "description": "A smooth, comforting stew made from finely ground chickpeas",
+    "price": 180,
+    "category": "Launch",
+    "image": "data/images/SHIRO.jpg",
+    "ingredients": ["Ground chickpea Flour", "Berbere", "Water", "Tomato", "Olive Oil", "Onions"]
+  },
+  {
+    "id": 4,
+    "name": "Kitfo",
+    "description": "Finely minced lean beef seasoned with clarified spiced butter",
+    "price": 400,
+    "category": "Dinner",
+    "image": "data/images/kitfo.jpg",
+    "ingredients": ["Lean Beef", "Mitmita", "Niter Kibbeh", "Kocho", "Cottage Cheese"]
+  },
+  {
+    "id": 5,
+    "name": "Shekla Tibs",
+    "description": "Juicy chunks of meat cooked with onions and peppers",
+    "price": 600,
+    "category": "Special",
+    "image": "data/images/DEREK.jpg",
+    "ingredients": ["Beef", "Onions", "Jalapeños", "Rosemary", "Garlic", "Spiced butter"]
+  },
+  {
+    "id": 6,
+    "name": "Normal Pizza",
+    "description": "A house-specialty crispy crust pizza topped with fresh vegetables and melted cheese.",
+    "price": 380,
+    "category": "Fast food",
+    "image": "data/images/NORMALB.jpg",
+    "ingredients": ["Pizza dough", "Tomato sauce", "Mozzarella cheese", "Bell peppers", "Onions", "Olives"]
+  },
+  {
+    "id": 7,
+    "name": "Special Pizza",
+    "description": "A loaded pizza featuring a generous mix of meats, vegetables, and extra cheese.",
+    "price": 320,
+    "category": "Fast food",
+    "image": "data/images/SPECIALP.jpg",
+    "ingredients": ["Pizza dough", "Tomato sauce", "Mozzarella", "Beef", "Chicken", "Bell peppers", "Mushrooms"]
+  },
+  {
+    "id": 8,
+    "name": "Normal Burger",
+    "description": "A signature style burger topped with melted cheese and caramelized onions.",
+    "price": 260,
+    "category": "Fast food",
+    "image": "data/images/NORMALB.jpg",
+    "ingredients": ["Beef patty", "Cheddar cheese", "Caramelized onions", "Burger bun", "Lettuce"]
+  },
+  {
+    "id": 9,
+    "name": "Special Burger",
+    "description": "An extra-large loaded burger with double patties, cheese, and special sauce.",
+    "price": 220,
+    "category": "Fast food",
+    "image": "data/images/SPECIALB.jpg",
+    "ingredients": ["Double beef patty", "Double cheese", "Bacon or egg option", "Lettuce", "Tomatoes", "Special sauce"]
+  },
+  {
+    "id": 10,
+    "name": "Soft Drink",
+    "description": "Chilled and refreshing carbonated sodas to quench your thirst",
+    "price": 80,
+    "category": "Beverages",
+    "image": "data/images/SOFTD.jpg",
+    "ingredients": ["Carbonated water", "Sugar", "Flavor extracts", "Caffeine"]
+  },
+  {
+    "id": 11,
+    "name": "Alcoholic Drink",
+    "description": "A selection of beers, wines, and local or international alcoholic beverages",
+    "price": 100,
+    "category": "Beverages",
+    "image": "data/imageS/ALCOHOLIC.jpg",
+    "ingredients": ["Fermented grains", "Hops", "Yeast", "Water or grapes"]
+  },
+  {
+    "id": 12,
+    "name": "Breakfast Special",
+    "description": "Traditional morning plate featuring local dishes like firfir or fulfulde",
+    "price": 200,
+    "category": "Breakfast",
+    "image": "data/images/BREAKFAST.jpg",
+    "ingredients": ["Injera or bread", "Berbere", "Kibbeh", "Eggs or spices"]
+  },
+  {
+    "id": 13,
+    "name": "Dinner Combo",
+    "description": "Hearty evening main dishes featuring traditional stews and grilled favorites",
+    "price": 450,
+    "category": "Dinner",
+    "image": "data/images/DINNER.jpg",
+    "ingredients": ["Assorted meats", "Spices", "Injera", "Vegetables"]
+  },
+  {
+    "id": 14,
+    "name": "Traditional Coffee",
+    "description": "Freshly brewed traditional Ethiopian coffee with a rich and aromatic taste",
+    "price": 35,
+    "category": "Beverages",
+    "image": "data/images/COFFEE.jpg",
+    "ingredients": ["Roasted coffee beans", "Water"]
+  },
+  {
+    "id": 15,
+    "name": "Mineral Water",
+    "description": "Pure, clean bottled mineral water",
+    "price": 20,
+    "category": "Beverages",
+    "image": "data/images/WATER.jpg",
+    "ingredients": ["Purified natural spring water"]
+  }
+]

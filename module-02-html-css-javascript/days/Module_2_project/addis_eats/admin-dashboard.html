@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addis Eats | Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html">Addis Eats <span>ET</span></a>
+    </div>
+    <div class="nav-controls">
+      <a href="index.html" class="nav-btn">← Back to Menu</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Admin Tab Controls -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-btn" data-tab="orders">Orders</button>
+      <button class="tab-btn" data-tab="menu">Menu Management</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="dashboard" class="tab-content active">
+      <h2>Dashboard Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Orders</h3>
+          <p class="stat-num orange">24</p>
+        </div>
+        <div class="stat-card">
+          <h3>Today's Revenue</h3>
+          <p class="stat-num green">8,450 ETB</p>
+        </div>
+        <div class="stat-card">
+          <h3>Active Dishes</h3>
+          <p class="stat-num blue" id="activeDishCount">3</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORDERS -->
+    <section id="orders" class="tab-content">
+      <h2>Customer Orders</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Items</th>
+            <th>Total Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <!-- Rendered by JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TAB 3: MENU MANAGEMENT -->
+    <section id="menu" class="tab-content">
+      <div class="section-header">
+        <h2>Menu Management</h2>
+        <button class="add-dish-btn" id="openAddModal">+ Add New Dish</button>
+      </div>
+      <div class="dish-grid" id="dishGrid">
+        <!-- Dish Cards rendered with delete buttons by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Dish Modal Overlay -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal-content">
+      <h3>Add New Dish</h3>
+      <input type="text" id="dishName" placeholder="Dish Name (e.g., Kitfo)">
+      <input type="number" id="dishPrice" placeholder="Price in ETB">
+      <input type="text" id="dishCategory" placeholder="Category (e.g., Ethiopian)">
+      <div class="modal-actions">
+        <button class="save-btn" id="saveDishBtn">Save Dish</button>
+        <button class="cancel-btn" id="closeAddModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

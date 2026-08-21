@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addis Eats | Ordering System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    
+    
+    <header class="main-navbar">
+
+    <div class="navbar-logo">
+        <span class="logo-icon">🍽️</span>
+        <span class="logo-text">HABESHA EATS</span>
+        <span class="logo-country">ET</span>
+    </div>
+
+    <nav class="navbar-links">
+
+        <button
+            type="button"
+            class="nav-icon-btn"
+            id="themeToggle">
+            🌙
+        </button>
+
+        <a href="#favorites" class="nav-link">♡ <span>Favorites</span>
+        <a href="#orders" class="nav-link"> <span>Orders</span>
+            
+        </a>
+
+        <button
+            type="button"
+            id="cartBtn"
+            class="nav-link cart-link">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <!-- CHANGE THIS TO YOUR REAL ADMIN FILE -->
+        <a href="admin-dashboard.html" class="nav-link admin-link">
+            Admin
+        </a>
+
+    </nav>
+
+</header>
+
+  </header>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <video autoplay loop muted playsinline class="hero-video">
+    <!-- Update src to match your local video file name and path -->
+    <source src="data/images/fruits.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Taste Ethiopia, One Bite at a Time</h1>
+    <p>Take your taste buds on a journey through Ethiopia. From classic Habesha favorites to delicious specialties, discover food that brings together tradition, flavor, and the joy of sharing..</p>
+    <a href="#menuGrid" class="hero-btn">Explore Menu</a>
+  </div>
+</section>
+
+<!-- Why Choose Habesha Eats Section -->
+<section class="why-habesha">
+    <div class="why-habesha-header">
+        <span>WHY HABESHA EATS</span>
+        <h2>More Than Just a Meal</h2>
+        <p>
+            We bring authentic flavors, fresh ingredients, and the warmth of
+            Ethiopian food culture together in every meal.
+        </p>
+    </div>
+
+    <div class="why-habesha-cards">
+
+        <div class="why-card">
+            <div class="why-icon">🍴</div>
+            <h3>Authentic Flavors</h3>
+            <p>
+                Enjoy delicious dishes inspired by traditional Ethiopian
+                recipes and unforgettable Habesha flavors.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">🥗</div>
+            <h3>Fresh Ingredients</h3>
+            <p>
+                We believe great food starts with quality ingredients,
+                carefully selected for every dish.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <div class="why-icon">❤️</div>
+            <h3>Made With Love</h3>
+            <p>
+                Every meal is prepared with care so you can enjoy a warm,
+                delicious, and memorable experience.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+  <main class="container">
+    <section class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search dishes or ingredients...">
+      <div class="categories" id="categoryFilters">
+        <button class="btn-outline active" data-cat="all">All</button>
+        <button class="btn-outline" data-cat="dinner">Dinner</button>
+        <button class="btn-outline" data-cat="fast food">Fast food</button>
+        <button class="btn-outline" data-cat="beverages">Beverages</button>
+        <button class="btn-outline" data-cat="breakfast">Breakfast</button>
+        <button class="btn-outline" data-cat="special">Special</button>
+        <button class="btn-outline" data-cat="launch">Launch</button>
+      </div>
+    </section>
+
+    <div id="loading" class="hidden">Loading menu items...</div>
+    <div id="menuGrid" class="grid"></div>
+  </main>
+
+
+<!-- Favorites Section -->
+<section id="favorites" class="extra-section">
+    <div class="extra-section-header">
+        <span>YOUR FAVORITES</span>
+        <h2>Favorite Dishes</h2>
+        <p>Your favorite meals will appear here.</p>
+    </div>
+
+    <div id="favoritesContainer" class="extra-content">
+        <p class="empty-message">No favorite dishes yet.</p>
+    </div>
+</section>
+
+
+<!-- Orders Section -->
+<section id="orders" class="extra-section">
+    <div class="extra-section-header">
+        <span>ORDER HISTORY</span>
+        <h2>Your Orders</h2>
+        <p>View your previous orders here.</p>
+    </div>
+
+    <div id="ordersContainer" class="extra-content">
+        <p class="empty-message">No orders yet.</p>
+    </div>
+</section>
+
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <h2>Your Order</h2>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <p>Subtotal: <span id="subtotalPrice">0 ETB</span></p>
+      <p>Delivery: <span id="deliveryPrice">50 ETB</span></p>
+      <h3>Total: <span id="totalPrice">0 ETB</span></h3>
+      <button id="checkoutBtn" class="btn-primary" style="width: 100%; margin-top: 1rem;">Checkout</button>
+      <button id="closeCartBtn" class="btn-outline" style="width: 100%; margin-top: 0.5rem;">Close</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Complete Your Order</h2>
+      <form id="checkoutForm">
+        <input type="text" id="custName" placeholder="Full Name" required>
+        <input type="tel" id="custPhone" placeholder="Phone (e.g., 0911223344)" pattern="^(09|07)\d{8}$" required>
+        <select id="custArea" required>
+          <option value="">Select Delivery Area</option>
+          <option value="Bole">Bole (+50 ETB)</option>
+          <option value="Kazanchis">Kazanchis (+40 ETB)</option>
+          <option value="Piazza">Piazza (+60 ETB)</option>
+          <option value="Sarbet">Sarbet (+50 ETB)</option>
+            <option value="burayu">burayu(+80 ETB)</option>
+            <option value="kality total">akaky kality(+60 ETB)</option>
+            <option value="lemberat">lemberat(+100 ETB)</option>
+            <option value="Asko">Asko(+50 ETB)</option>
+            <option value="stadium">stadium(+30 ETB)</option>
+            <option value="meksiko">meksiko(+40 ETB)</option>
+            <option value="ቱሉ ዲምቱ">tulu dimtu(+50 ETB)</option>
+            <option value="cmc">CMC(20 ETB)</option>
+            <option value="kidanemirat">kidanemiret(+20 ETB)</option>
+            <option value="Addis ketema">Addis ketema(+40 ETB)</option>
+            <option value="Arada">Arada(+50 ETB)</option>
+            <option value="Gullale">Gullale(+50 ETB)</option>
+            <option value="kirkos">kirkos(+50 ETB)</option>
+            <option value="kolfe keranio">kolfe keranio(+50 ETB)</option>
+            <option value="lemi kura">lemi kura(+60 ETB)</option>
+            <option value="lideta">lideta(+40 ETB)</option>
+            <option value="Nifas silk">Nifas silk lafto(+60 ETB)</option>
+            <option value="yeka">yeka(+40 ETB)</option>
+            <option value="other">Other</option>
+        </select>
+        <textarea id="orderNotes" placeholder="Special Instructions..."></textarea>
+        <p>Estimated Delivery Time: <strong>30-45 mins</strong></p>
+        <button type="submit" class="btn-primary">Place Order</button>
+        <button type="button" class="btn-outline" onclick="document.getElementById('checkoutModal').classList.add('hidden')">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+
+  <footer class="site-footer">
+  
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">Addis Eats</span>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+
+  <hr class="footer-divider" />
+
+  <!-- Main Content Columns -->
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4 class="col-title">Addis Eats</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Food for Happiness</a></li>
+        <li><a href="#">News and Features</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="col-title">Work With Us</h4>
+      <ul>
+        <li><a href="#">Become a Partner</a></li>
+        <li><a href="#">Restaurant Partnership</a></li>
+        <li><a href="#">choosen US</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="col-title">Discover</h4>
+      <ul>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Discount rents</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="col-title">Contact Us</h4>
+      <ul>
+        <li><a href="mailto:getutesfaye919@gmail.com">getutesfaye919@gmail.com</a></li>
+        <li><a href="tel:+251959146526">+251 959 146 526</a></li>
+        <li><span>Addis Ababa, Ethiopia</span></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="col-title">Payment Channels</h4>
+      <div class="payment-methods">
+        <!-- Replace src with your image path or placeholder links -->
+        <img src="data/images/CBE.jpg" alt="CBE - Commercial Bank of Ethiopia" />
+        <img src="data/images/TELEBIRR.png" alt="Telebirr" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Copyright & Legal -->
+  <div class="footer-bottom">
+    <div class="copyright">
+      Copyright &copy; 2026 Addis Eats Inc. Made in Ethiopia
+    </div>
+    <div class="footer-links">
+      <a href="#">Address</a>
+      <a href="#">Terms and Conditions</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+  </body>
+  </html>
+
+
+  
