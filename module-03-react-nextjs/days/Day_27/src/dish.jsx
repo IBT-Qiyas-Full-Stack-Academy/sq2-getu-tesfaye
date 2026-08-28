@@ -5,8 +5,10 @@ function Dish({ dishName, cost, isSpicy }) {
     <article className="menu-item">
       <h4>{dishName}</h4>
       <span className="price-tag">{cost} birr</span>
-      {isSpicy && <em className="spicy-flag">Contains berbere 🔥</em>}
+      {isSpicy && <em className="spicy-flag">spicy
+         🔥</em>}
     </article>
+   
   );
 }
 
