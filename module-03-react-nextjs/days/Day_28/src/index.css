@@ -1,0 +1,152 @@
+.menu-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.category-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background: white;
+  color: black;
+  cursor: pointer;
+}
+
+.chip.selected {
+  border: 2px solid black;
+  background: black;
+  color: white;
+}
+
+.dish-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.dish-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.dish-info {
+  flex: 1;
+}
+
+.dish-info h4 {
+  margin: 0;
+}
+
+.dish-info span {
+  color: #666;
+  font-size: 14px;
+}
+
+.add-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #2e7d32;
+  color: white;
+  cursor: pointer;
+}
+
+.total {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.order-form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.error-text {
+  color: red;
+  font-size: 13px;
+}
+
+.submit-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  background: #aaa;
+}
+
+.submit-btn.valid {
+  background: #1565c0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #2e9e4f;   
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  font-size: 2rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.nav-links a {
+  color: aqua;
+}
+.nav-links a:hover {
+  color: #1565c0;
+}
+
+.pill-btn, .icon-btn {
+  border: none;
+  border-radius: 999px;   
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.pill-btn { background: white; }
+.pill-btn.dark { background: #1a1a1a; color: white; }
+.icon-btn { background: white; }
+.cart { position: relative; }
+.badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+}
+.header:hover {
+  cursor: pointer;
+}
