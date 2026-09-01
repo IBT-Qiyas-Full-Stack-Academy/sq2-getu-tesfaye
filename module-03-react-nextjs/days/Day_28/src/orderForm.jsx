@@ -1,24 +1,73 @@
-import { useState } from "react";
+import React, { useState } from 'react';
 
-export default function OrderForm() {
-  const [form, setForm] = useState({ name: "", phone: "", area: "" });
+export default function OrderForm({ totalETB }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    area: ''
+  });
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  }
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+  };
 
-  const phoneValid = /^09\d{8}$/.test(form.phone);
+  const isPhoneValid = /^(09|07)\d{8}$/.test(formData.phone);
+  const isFormValid = formData.name.trim() !== '' && formData.area.trim() !== '' && isPhoneValid;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (isFormValid) {
+      alert(`Order submitted for ${formData.name}! Total: ${totalETB} ETB`);
+    }
+  };
 
   return (
-    <form className="order-form">
-      <input name="name" value={form.name} onChange={handleChange} placeholder="Name" />
-      <input name="phone" value={form.phone} onChange={handleChange} placeholder="TeleBirr number" />
-      <input name="area" value={form.area} onChange={handleChange} placeholder="Delivery area" />
+    <form className="order-form" onSubmit={handleSubmit}>
+      <h3>TeleBirr Delivery Details</h3>
+      
+      <div className="form-group">
+        <label>Name</label>
+        <input 
+          type="text" 
+          name="name" 
+          value={formData.name} 
+          onChange={handleChange} 
+          required 
+        />
+      </div>
 
-      {form.phone && !phoneValid && <p className="error-text">Invalid phone number</p>}
+      <div className="form-group">
+        <label>TeleBirr Phone Number</label>
+        <input 
+          type="text" 
+          name="phone" 
+          value={formData.phone} 
+          onChange={handleChange} 
+          placeholder="09... or 07..."
+          required 
+        />
+        {!isPhoneValid && formData.phone.length > 0 && (
+          <span className="error-text">Enter a valid 10-digit number (09... or 07...)</span>
+        )}
+      </div>
 
-      <button disabled={!phoneValid} className={`submit-btn ${phoneValid ? "valid" : ""}`}>
-        Place Order
+      <div className="form-group">
+        <label>Delivery Area</label>
+        <input 
+          type="text" 
+          name="area" 
+          value={formData.area} 
+          onChange={handleChange} 
+          required 
+        />
+      </div>
+
+      <button className="submit-btn" type="submit" disabled={!isFormValid || totalETB === 0}>
+        Pay {totalETB} ETB with TeleBirr
       </button>
     </form>
   );

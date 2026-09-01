@@ -1,24 +1,16 @@
-import Menu from "./Menu";
+import React, { useState } from 'react';
+import Header from './Header';
+import Menu from './Menu';
 
 export default function App() {
+  const [totalETB, setTotalETB] = useState(0);
 
   return (
-
-  <>
-
-  <header class="header">
-
-    <span>Addis Eats</span>
-  
-  <nav class="nav-links">
-    <button class="icon-btn">contact</button>
-    <button class="pill-btn">menu</button>
-    <button class="pill-btn">Orders</button>
-    
-    
-  </nav>
-</header>
-   <Menu />;
-  </>
+    <div>
+      <Header totalETB={totalETB} />
+      <main style={{ display: 'flex', justifyContent: 'center', padding: '2rem 1rem' }}>
+        <Menu totalETB={totalETB} setTotalETB={setTotalETB} />
+      </main>
+    </div>
   );
 }

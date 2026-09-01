@@ -1,13 +1,15 @@
-export default function CategoryBar({ categories, selected, onSelect }) {
+import React from 'react';
+
+export default function CategoryBar({ categories, selectedCategory, onSelectCategory }) {
   return (
-    <div className="category-bar">
-      {categories.map((cat) => (
+    <div className="category-container">
+      {categories.map((category) => (
         <button
-          key={cat}
-          className={`chip ${cat === selected ? "selected" : ""}`}
-          onClick={() => onSelect(cat)}
+          key={category}
+          onClick={() => onSelectCategory(category)}
+          className={`category-btn ${selectedCategory === category ? 'active' : ''}`}
         >
-          {cat}
+          {category}
         </button>
       ))}
     </div>

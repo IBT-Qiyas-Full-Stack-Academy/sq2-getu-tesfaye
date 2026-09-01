@@ -1,9 +1,8 @@
-export const dishes = [
-  { id: 1, name: "Doro Wat", price: 350, category: "Mains", image: "/images/doro.jpg" },
-  { id: 2, name: "bayainet", price: 220, category: "Mains", image: "/images/bayainet.jpg" },
-  { id: 3, name: "burger", price: 300, category: "Mains", image: "/images/burger.jpg" },
-  { id: 4, name: "tibs", price: 80, category: "Drinks", image: "/images/tibs.jpg" },
-  { id: 5, name: "Water", price: 40, category: "Drinks", image: "/images/avocado.jpg" },
+export const menuData = [
+  { id: 1, name: "Doro Wat", price: 350, category: "Main", spicy: true },
+  { id: 2, name: "Beyaynetu", price: 200, category: "Vegetarian", spicy: false },
+  { id: 3, name: "Tibs", price: 400, category: "Main", spicy: true },
+  { id: 4, name: "Shiro Wat", price: 180, category: "Vegetarian", spicy: true },
+  { id: 5, name: "Sambusa", price: 50, category: "Appetizer", spicy: false },
+  { id: 6, name: "Spris Juice", price: 80, category: "Drinks", spicy: false },
 ];
-
-export const categories = ["All", "Mains", "Drinks"];

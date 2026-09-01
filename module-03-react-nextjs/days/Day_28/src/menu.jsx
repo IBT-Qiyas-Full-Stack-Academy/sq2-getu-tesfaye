@@ -1,39 +1,63 @@
-import { useState } from "react";
-import { dishes, categories } from "./data";
-import CategoryBar from "./CategoryBar";
-import OrderForm from "./OrderForm";
+import React, { useState } from 'react';
+import { menuData } from './data';
+import CategoryBar from './CategoryBar';
+import OrderForm from './OrderForm';
 
-export default function Menu() {
-  const [category, setCategory] = useState("All");
-  const [counts, setCounts] = useState({});
+function Dish({ item, onAdd }) {
+  const [count, setCount] = useState(0);
 
-  const filtered =
-    category === "All" ? dishes : dishes.filter((d) => d.category === category);
-
-  function addOne(id) {
-    setCounts({ ...counts, [id]: (counts[id] || 0) + 1 });
-  }
-
-  const total = dishes.reduce((sum, d) => sum + (counts[d.id] || 0) * d.price, 0);
+  const handleAdd = () => {
+    setCount((prev) => prev + 1);
+    onAdd(item.price);
+  };
 
   return (
-    <div className="menu-wrap">
-      <CategoryBar categories={categories} selected={category} onSelect={setCategory} />
+    <div className="dish-card">
+      <div className="dish-info">
+        <h4>{item.name} {item.spicy && '🌶️'}</h4>
+        <p>Price: {item.price} ETB</p>
+      </div>
+      <div className="dish-actions">
+        <span className="dish-count">Qty: {count}</span>
+        <button className="add-btn" onClick={handleAdd}>Add</button>
+      </div>
+    </div>
+  );
+}
 
-      {filtered.map((d) => (
-        <div key={d.id} className="dish-card">
-          <img src={d.image} alt={d.name} />
-          <div className="dish-info">
-            <h4>{d.name}</h4>
-            <span>{d.price} ETB · qty: {counts[d.id] || 0}</span>
-          </div>
-          <button className="add-btn" onClick={() => addOne(d.id)}>Add</button>
-        </div>
-      ))}
+export default function Menu({ totalETB, setTotalETB }) {
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
-      <h3 className="total">Total: {total} ETB</h3>
+  console.log("Current State:", { selectedCategory, totalETB });
 
-      <OrderForm />
+  const categories = ['All', ...new Set(menuData.map((item) => item.category))];
+
+  const filteredDishes = selectedCategory === 'All'
+    ? menuData
+    : menuData.filter((item) => item.category === selectedCategory);
+
+  const handleAddDishPrice = (price) => {
+    setTotalETB((prevTotal) => prevTotal + price);
+  };
+
+  return (
+    <div className="menu-container">
+      <h2 className="menu-title">Addis Eats Menu</h2>
+      <div className="total-display">Total Order: {totalETB} ETB</div>
+
+      <CategoryBar 
+        categories={categories} 
+        selectedCategory={selectedCategory} 
+        onSelectCategory={setSelectedCategory} 
+      />
+
+      <div>
+        {filteredDishes.map((dish) => (
+          <Dish key={dish.id} item={dish} onAdd={handleAddDishPrice} />
+        ))}
+      </div>
+
+      <OrderForm totalETB={totalETB} />
     </div>
   );
 }
