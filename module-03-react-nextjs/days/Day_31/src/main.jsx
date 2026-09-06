@@ -1,10 +1,10 @@
-
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./App.css";
-import { CartProvider } from "./CartContext";
-import { AuthProvider } from "./auth/AuthContext";
+import "./index.css";
+import  CartProvider  from "./CartProvider";
+import AuthProvider  from "./auth/AuthProvider";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -13,5 +13,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <App />
       </CartProvider>
     </AuthProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

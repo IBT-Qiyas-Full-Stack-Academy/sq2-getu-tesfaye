@@ -2,7 +2,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import  dishes  from "../data/dishes";
 
-export default function Menu() {
+ function Menu() {
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get("category") || "All";
 
@@ -34,3 +34,4 @@ export default function Menu() {
     </section>
   );
 }
+export default Menu;

@@ -1,6 +1,5 @@
-
 import { Link } from "react-router-dom";
-import { useCart } from "../CartContext";
+import { useCart } from "../CartProvider";
 
 export default function Cart() {
   const { cart } = useCart();
@@ -13,7 +12,9 @@ export default function Cart() {
       ) : (
         <ul>
           {cart.map((item, i) => (
-            <li key={i}>{item.name} — ${item.price}</li>
+            <li key={i}>
+              {item.name} — ${item.price}
+            </li>
           ))}
         </ul>
       )}

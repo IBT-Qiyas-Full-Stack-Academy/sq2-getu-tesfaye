@@ -3,7 +3,7 @@ import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext(null);
 
-export function CartProvider({ children }) {
+ function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
 
   const addItem = (dish) => setCart((prev) => [...prev, dish]);
@@ -18,3 +18,4 @@ export function CartProvider({ children }) {
 export function useCart() {
   return useContext(CartContext);
 }
+export default CartProvider;

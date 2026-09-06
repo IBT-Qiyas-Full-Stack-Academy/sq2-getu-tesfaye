@@ -1,10 +1,9 @@
-
 import { useParams, Link } from "react-router-dom";
-import  {useCart}  from "../CartContext";
-import  dishes  from "../data/dishes";
+import { useCart } from "../CartProvider";
+import dishes from "../data/dishes";
 
-export default function DishDetail() {
-  const { id } = useParams(); // a nerve carrying the URL's signal in
+function DishDetail() {
+  const { id } = useParams();
   const { addItem } = useCart();
   const dish = dishes.find((d) => d.id === id);
 
@@ -26,3 +25,4 @@ export default function DishDetail() {
     </section>
   );
 }
+export default DishDetail;

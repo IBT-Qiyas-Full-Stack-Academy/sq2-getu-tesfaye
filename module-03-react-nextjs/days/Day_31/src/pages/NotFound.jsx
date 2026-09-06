@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 
-export default function NotFound() {
+ function NotFound() {
   return (
     <section>
       <h1>404</h1>
@@ -9,3 +9,4 @@ export default function NotFound() {
     </section>
   );
 }
+export default NotFound;

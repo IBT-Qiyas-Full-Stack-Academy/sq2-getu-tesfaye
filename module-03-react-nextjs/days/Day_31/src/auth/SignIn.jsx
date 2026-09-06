@@ -1,8 +1,8 @@
 
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./AuthProvider";
 
-export default function SignIn() {
+ function SignIn() {
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -20,3 +20,4 @@ export default function SignIn() {
     </section>
   );
 }
+export default SignIn;
