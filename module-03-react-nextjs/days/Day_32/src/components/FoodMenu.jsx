@@ -19,8 +19,8 @@ export function FoodMenu() {
   return (
     <>
       <div className="hero-banner">
-        <h2 className="hero-title">Delicious food, delivered in Addis Ababa</h2>
-        <p className="hero-subtitle">Browse our menu of Special Food classics, pizza, burgers, and drinks.</p>
+        <h2 className="hero-title"></h2>
+        <p className="hero-subtitle">Browse our menu of Special Food.</p>
       </div>
 
       <div className="main-content">
