@@ -1,4 +1,5 @@
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { useState } from 'react';
 import Home from './Home';
 import Menu from './Menu';
 import DishDetail from './DishDetail';
@@ -8,14 +9,16 @@ import Checkout from './Checkout';
 
 
 function App() {
+
+  const [cart, setCart] = useState([]);
   return (
     <BrowserRouter>
     <Routes>
       
       <Route path="/" element={<Home/>} />
       <Route path="/menu" element={<Menu/>} />
-      <Route path="/menu/:id" element={<DishDetail/>} />
-      <Route path="/cart" element={<Cart/>} />
+      <Route path="/menu/:id" element={<DishDetail cart={cart} setCart={setCart}/>} />
+      <Route path="/cart" element={<Cart cart={cart} setCart={setCart}/>} />
       <Route path="/checkout" element={<Checkout/>} />
 
 

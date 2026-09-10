@@ -1,6 +1,7 @@
+import { Link } from "react-router-dom";
 import Dishes from "./data/Dishes";
 
-function Menu() {
+function Menu({cart, setCart}) {
     return (
         <main>
             <h1>Our Menu</h1>
@@ -18,6 +19,8 @@ function Menu() {
                             <li key={ingredient}>{ingredient}</li>
                         ))}
                     </ul>
+                    <Link to={`/menu/${dish.id}`}>view Details</Link>
+                    <button onClick={() => setCart([...cart,  { ...dish, quantity: 1}])}>Add to cart</button>
 
                 </article>
             ))}
