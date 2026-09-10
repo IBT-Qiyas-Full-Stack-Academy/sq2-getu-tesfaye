@@ -16,10 +16,10 @@ function App() {
     <Routes>
       
       <Route path="/" element={<Home/>} />
-      <Route path="/menu" element={<Menu/>} />
+      <Route path="/menu" element={<Menu cart={cart} setCart={setCart}/>} />
       <Route path="/menu/:id" element={<DishDetail cart={cart} setCart={setCart}/>} />
       <Route path="/cart" element={<Cart cart={cart} setCart={setCart}/>} />
-      <Route path="/checkout" element={<Checkout/>} />
+      <Route path="/checkout" element={<Checkout cart={cart} />} />
 
 
     </Routes>
