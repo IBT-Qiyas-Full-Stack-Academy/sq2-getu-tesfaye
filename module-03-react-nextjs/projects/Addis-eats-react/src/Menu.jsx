@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import Dishes from "./data/Dishes";
+import { useState, useEffect } from "react";
+
 
 function Menu({cart, setCart}) {
 
@@ -8,7 +8,27 @@ function Menu({cart, setCart}) {
 
     const [category, setCategory] = useState("All");
 
-    const filteredDishes = Dishes.filter((dish) => 
+    const [dishes, setDishes] = useState([]);
+
+    const [loading, setLoading] =useState(true);
+
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        fetch("/menu-data-json")
+        .then((response) => response.json())
+        .then((data) => {
+            setDishes(data);
+            setLoading(false);
+        })
+        .catch((error) => {
+            setError("failed to load dishes.");
+            setLoading(false);
+        });
+
+    }, []);
+
+    const filteredDishes = dishes.filter((dish) => 
     dish.name.toLowerCase().includes(search.toLowerCase()) &&
     (category === "All" || dish.category === category)
 );
@@ -16,6 +36,11 @@ function Menu({cart, setCart}) {
     return (
         <main>
             <h1>Our Menu</h1>
+
+            {loading && <p>Loading...</p>}
+
+            {error && <p>{error}</p>}
+
             <input type="search" placeholder="search dishes..." value={search}
             onChange={(e) => setSearch(e.target.value)}></input>
 
