@@ -1,11 +1,25 @@
 import  { Link, useParams} from "react-router-dom";
-import Dishes from "./data/Dishes";
+import { useState, useEffect } from "react";
 
 function DishDetail({cart, setCart}) {
 
+    const [dishes, setDishes] = useState([]);
+    useEffect(() => {
+        fetch("/menu-data.json")
+        .then((response) => response.json())
+        .then((data) => {
+            setDishes(data);
+        });
+
+    }, []);
+
     const {id} = useParams();
 
-    const dish = Dishes.find((item) => item.id === Number(id));
+    const dish = dishes.find((item) => item.id === Number(id));
+
+    if (dishes.length === 0) {
+        return <p>Loading...</p>;
+    }
 
     if (!dish) {
         return (
@@ -24,7 +38,8 @@ function DishDetail({cart, setCart}) {
             <h1>{dish.name}</h1>
             <p>{dish.description}</p>
             <p>{dish.price}</p>
-            <button onClick={() => alert(`${dish.name} added to cart`)}>Add to cart</button>
+            <button onClick={() => {
+                setCart([ ...cart, { ...dish, quantity: 1 }])}}>Add to cart</button>
 
             <h2>ingredients</h2>
 

@@ -6,7 +6,7 @@
     "description": "Spicy Ethiopian chicken stew with berbere, served with injera",
     "price": 350,
     "category": "Special",
-    "image": "images/DORO.jpg",
+    "image": "/images/DORO.jpg",
     "ingredients": ["Chicken", "Berbere", "Onions", "Injera", "Garlic", "Ginger"]
   },
   {
@@ -15,7 +15,7 @@
     "description": "Sautéed beef or lamb with peppers, onions, and rosemary",
     "price": 320,
     "category": "Special",
-    "image": "images/DEREK.jpg",
+    "image": "/images/DEREK.jpg",
     "ingredients": ["Beef", "Bell Peppers", "Onions", "Rosemary", "Butter", "Injera"]
   },
   {
@@ -24,7 +24,7 @@
     "description": "Creamy chickpea stew seasoned with berbere and spices",
     "price": 180,
     "category": "Special",
-    "image": "images/SHIRO.jpg",
+    "image": "/images/SHIRO.jpg",
     "ingredients": ["Chickpea Flour", "Berbere", "Garlic", "Onions", "Injera"]
   },
   {
@@ -33,7 +33,7 @@
     "description": "Minced raw beef seasoned with mitmita and niter kibbeh",
     "price": 400,
     "category": "Special",
-    "image": "images/kitfo.jpg",
+    "image": "/images/kitfo.jpg",
     "ingredients": ["Beef", "Mitmita", "Niter Kibbeh", "Injera", "Cottage Cheese"]
   },
   {
@@ -42,7 +42,7 @@
     "description": "Shredded injera mixed with spicy berbere sauce",
     "price": 150,
     "category": "special",
-    "image": "images/firfir.jpg",
+    "image": "/images/firfir.jpg",
     "ingredients": ["Injera", "Berbere", "Onions", "Garlic", "Butter"]
   },
   {
@@ -51,7 +51,7 @@
     "description": "Classic pizza with tomato sauce, mozzarella, and fresh basil",
     "price": 280,
     "category": "Pizza",
-    "image": "images/SPECIALP.jpg",
+    "image": "/images/SPECIALP.jpg",
     "ingredients": ["Tomato Sauce", "Mozzarella", "Basil", "Olive Oil", "Dough"]
   },
   {
@@ -60,7 +60,7 @@
     "description": "Loaded with spicy pepperoni and melted cheese",
     "price": 320,
     "category": "Pizza",
-    "image": "images/NORMALP.jpg",
+    "image": "/images/NORMALP.jpg",
     "ingredients": ["Pepperoni", "Mozzarella", "Tomato Sauce", "Oregano", "Dough"]
   },
   {
@@ -69,7 +69,7 @@
     "description": "Fresh vegetables on a crispy crust with herb sauce",
     "price": 260,
     "category": "Special",
-    "image": "images/TIBSS.jpg",
+    "image": "/images/TIBSS.jpg",
     "ingredients": ["Bell Peppers", "Mushrooms", "Olives", "Onions", "Mozzarella"]
   },
   {
@@ -78,7 +78,7 @@
     "description": "Juicy beef patty with lettuce, tomato, and special sauce",
     "price": 220,
     "category": "Burgers",
-    "image": "images/SPECIALB.jpg",
+    "image": "/images/SPECIALB.jpg",
     "ingredients": ["Beef Patty", "Lettuce", "Tomato", "Onion", "Bun", "Special Sauce"]
   },
   {
@@ -87,7 +87,7 @@
     "description": "Double cheese burger with pickles and caramelized onions",
     "price": 250,
     "category": "Pizza",
-    "image": "images/PEPERONI.jpg",
+    "image": "/images/PEPERONI.jpg",
     "ingredients": ["Beef Patty", "Cheddar", "Pickles", "Onions", "Bun"]
   },
   {
@@ -96,7 +96,7 @@
     "description": "Crispy fried chicken breast with coleslaw and mayo",
     "price": 240,
     "category": "Burgers",
-    "image": "images/CHICKENB.jpg",
+    "image": "/images/CHICKENB.jpg",
     "ingredients": ["Chicken Breast", "Coleslaw", "Mayo", "Lettuce", "Bun"]
   },
   {
@@ -105,7 +105,7 @@
     "description": "Freshly blended ripe mango juice",
     "price": 80,
     "category": "Vegetables",
-    "image": "images/MANGOJ.jpg",
+    "image": "/images/MANGOJ.jpg",
     "ingredients": ["Mango", "Water", "Sugar"]
   },
   {
@@ -114,7 +114,7 @@
     "description": "Creamy avocado blended with milk and honey",
     "price": 90,
     "category": "Vegetables",
-    "image": "images/AVOCADO.jpg",
+    "image": "/images/AVOCADO.jpg",
     "ingredients": ["Avocado", "Milk", "Honey", "Ice"]
   },
   {
@@ -123,7 +123,7 @@
     "description": "Traditional buna served in a jebena",
     "price": 60,
     "category": "Drinks",
-    "image": "images/COFFEE.jpg",
+    "image": "/images/COFFEE.jpg",
     "ingredients": ["Coffee Beans", "Water", "Sugar"]
   },
   {
@@ -132,7 +132,7 @@
     "description": "Chilled sparkling mineral water",
     "price": 40,
     "category": "Drinks",
-    "image": "images/WATER.jpg",
+    "image": "/images/WATER.jpg",
     "ingredients": ["Mineral Water", "Carbonation"]
   },
   {
@@ -141,7 +141,7 @@
     "description": "Chilled sparkling mineral water",
     "price": 40,
     "category": "Special",
-    "image": "images/BAYAINET.jpg",
+    "image": "/images/BAYAINET.jpg",
     "ingredients": [" Water", "teff"]
   },
 {
@@ -150,7 +150,7 @@
     "description": "Chilled sparkling mineral water",
     "price": 40,
     "category": "Special",
-    "image": "images/DINNER.jpg",
+    "image": "/images/DINNER.jpg",
     "ingredients": [" Water", "teff"]
 },
 {
@@ -159,7 +159,7 @@
     "description": "Chilled sparkling mineral water",
     "price": 40,
     "category": "Special",
-    "image": "images/BREAKFAST.jpg",
+    "image": "/images/BREAKFAST.jpg",
     "ingredients": [" Water", "teff"]
 }
   

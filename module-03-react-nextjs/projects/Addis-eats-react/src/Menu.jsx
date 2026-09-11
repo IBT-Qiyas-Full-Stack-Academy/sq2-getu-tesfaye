@@ -15,7 +15,7 @@ function Menu({cart, setCart}) {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        fetch("/menu-data-json")
+        fetch("/menu-data.json")
         .then((response) => response.json())
         .then((data) => {
             setDishes(data);

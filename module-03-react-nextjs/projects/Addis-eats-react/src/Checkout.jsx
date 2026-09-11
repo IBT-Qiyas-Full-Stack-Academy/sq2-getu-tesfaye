@@ -9,12 +9,16 @@ function Checkout({cart}) {
             alert("please enter your name.");
             return;
         }
-        
-        if (!e.target[1].value) {
+        const phone = e.target.phone.value;
+        if (!phone) {
         alert("enter your phone number.");
         return;
     }
-    
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("please enter a valid 10 digit phone number.");
+        return;
+    }
+
     if (!e.target[2].value) {
         alert("enter your Delivery area");
         return;
@@ -44,14 +48,14 @@ function Checkout({cart}) {
             <h1>Checkout</h1>
 
             <h2>Customer Information</h2>
-            <input type="text" placeholder="your name"></input>
+            <input type="text" name="name" placeholder="your name"></input>
             <br/>
-            <input type="tel" placeholder="phone number"></input>
+            <input type="tel" name="phone" placeholder="phone number"></input>
             <br />
-            <input type="text" placeholder="Delivery area"></input>
+            <input type="text" name="area" placeholder="Delivery area"></input>
 
             <h2>payment Method</h2>
-            <select>
+            <select name="paymentMethod">
                 <option value="">select payment method</option>
                 <option value="telebirr">TeleBirr</option>
                 <option value="cash">cash on delivery</option>
