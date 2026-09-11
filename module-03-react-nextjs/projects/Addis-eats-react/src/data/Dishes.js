@@ -5,7 +5,7 @@ const Dishes = [
     "name": "Doro Wat",
     "description": "Spicy Ethiopian chicken stew with berbere, served with injera",
     "price": 350,
-    "category": "special",
+    "category": "Special",
     "image": "images/DORO.jpg",
     "ingredients": ["Chicken", "Berbere", "Onions", "Injera", "Garlic", "Ginger"]
   },
@@ -14,7 +14,7 @@ const Dishes = [
     "name": "Tibs",
     "description": "Sautéed beef or lamb with peppers, onions, and rosemary",
     "price": 320,
-    "category": "special",
+    "category": "Special",
     "image": "images/DEREK.jpg",
     "ingredients": ["Beef", "Bell Peppers", "Onions", "Rosemary", "Butter", "Injera"]
   },
@@ -23,7 +23,7 @@ const Dishes = [
     "name": "Shiro Wat",
     "description": "Creamy chickpea stew seasoned with berbere and spices",
     "price": 180,
-    "category": "special",
+    "category": "Special",
     "image": "images/SHIRO.jpg",
     "ingredients": ["Chickpea Flour", "Berbere", "Garlic", "Onions", "Injera"]
   },
@@ -32,13 +32,13 @@ const Dishes = [
     "name": "Kitfo",
     "description": "Minced raw beef seasoned with mitmita and niter kibbeh",
     "price": 400,
-    "category": "special",
+    "category": "Special",
     "image": "images/kitfo.jpg",
     "ingredients": ["Beef", "Mitmita", "Niter Kibbeh", "Injera", "Cottage Cheese"]
   },
   {
     "id": 5,
-    "name": "Firfir",
+    "name": "Special kitfo",
     "description": "Shredded injera mixed with spicy berbere sauce",
     "price": 150,
     "category": "special",
@@ -50,7 +50,7 @@ const Dishes = [
     "name": "special Pizza",
     "description": "Classic pizza with tomato sauce, mozzarella, and fresh basil",
     "price": 280,
-    "category": "pizza",
+    "category": "Pizza",
     "image": "images/SPECIALP.jpg",
     "ingredients": ["Tomato Sauce", "Mozzarella", "Basil", "Olive Oil", "Dough"]
   },
@@ -59,7 +59,7 @@ const Dishes = [
     "name": "normal Pizza",
     "description": "Loaded with spicy pepperoni and melted cheese",
     "price": 320,
-    "category": "pizza",
+    "category": "Pizza",
     "image": "images/NORMALP.jpg",
     "ingredients": ["Pepperoni", "Mozzarella", "Tomato Sauce", "Oregano", "Dough"]
   },
@@ -68,7 +68,7 @@ const Dishes = [
     "name": "special tibs",
     "description": "Fresh vegetables on a crispy crust with herb sauce",
     "price": 260,
-    "category": "special",
+    "category": "Special",
     "image": "images/TIBSS.jpg",
     "ingredients": ["Bell Peppers", "Mushrooms", "Olives", "Onions", "Mozzarella"]
   },
@@ -77,7 +77,7 @@ const Dishes = [
     "name": "special Burger",
     "description": "Juicy beef patty with lettuce, tomato, and special sauce",
     "price": 220,
-    "category": "burgers",
+    "category": "Burgers",
     "image": "images/SPECIALB.jpg",
     "ingredients": ["Beef Patty", "Lettuce", "Tomato", "Onion", "Bun", "Special Sauce"]
   },
@@ -86,7 +86,7 @@ const Dishes = [
     "name": "peperoni pizza",
     "description": "Double cheese burger with pickles and caramelized onions",
     "price": 250,
-    "category": "pizza",
+    "category": "Pizza",
     "image": "images/PEPERONI.jpg",
     "ingredients": ["Beef Patty", "Cheddar", "Pickles", "Onions", "Bun"]
   },
@@ -95,7 +95,7 @@ const Dishes = [
     "name": "Chicken Burger",
     "description": "Crispy fried chicken breast with coleslaw and mayo",
     "price": 240,
-    "category": "burgers",
+    "category": "Burgers",
     "image": "images/CHICKENB.jpg",
     "ingredients": ["Chicken Breast", "Coleslaw", "Mayo", "Lettuce", "Bun"]
   },
@@ -104,7 +104,7 @@ const Dishes = [
     "name": "Fresh Mango Juice",
     "description": "Freshly blended ripe mango juice",
     "price": 80,
-    "category": "drinks",
+    "category": "Vegetables",
     "image": "images/MANGOJ.jpg",
     "ingredients": ["Mango", "Water", "Sugar"]
   },
@@ -113,7 +113,7 @@ const Dishes = [
     "name": "Avocado Smoothie",
     "description": "Creamy avocado blended with milk and honey",
     "price": 90,
-    "category": "drinks",
+    "category": "Vegetables",
     "image": "images/AVOCADO.jpg",
     "ingredients": ["Avocado", "Milk", "Honey", "Ice"]
   },
@@ -122,7 +122,7 @@ const Dishes = [
     "name": "Ethiopian Coffee",
     "description": "Traditional buna served in a jebena",
     "price": 60,
-    "category": "drinks",
+    "category": "Drinks",
     "image": "images/COFFEE.jpg",
     "ingredients": ["Coffee Beans", "Water", "Sugar"]
   },
@@ -131,7 +131,7 @@ const Dishes = [
     "name": "Sparkling Water",
     "description": "Chilled sparkling mineral water",
     "price": 40,
-    "category": "drinks",
+    "category": "Drinks",
     "image": "images/WATER.jpg",
     "ingredients": ["Mineral Water", "Carbonation"]
   },
@@ -140,7 +140,7 @@ const Dishes = [
     "name": "collection",
     "description": "Chilled sparkling mineral water",
     "price": 40,
-    "category": "special",
+    "category": "Special",
     "image": "images/BAYAINET.jpg",
     "ingredients": [" Water", "teff"]
   },
@@ -149,7 +149,7 @@ const Dishes = [
     "name": "dinner",
     "description": "Chilled sparkling mineral water",
     "price": 40,
-    "category": "special",
+    "category": "Special",
     "image": "images/DINNER.jpg",
     "ingredients": [" Water", "teff"]
 },
@@ -158,7 +158,7 @@ const Dishes = [
     "name": "breakfast",
     "description": "Chilled sparkling mineral water",
     "price": 40,
-    "category": "special",
+    "category": "Special",
     "image": "images/BREAKFAST.jpg",
     "ingredients": [" Water", "teff"]
 }

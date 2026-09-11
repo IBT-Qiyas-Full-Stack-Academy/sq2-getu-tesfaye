@@ -24,6 +24,14 @@ function Checkout({cart}) {
         alert("please select your payment method.");
         return;
     }
+
+    const order = {
+        items: cart,
+        total: total
+    };
+
+    localStorage.setItem("addis-eats-order", JSON.stringify(order));
+
     alert("ordered placed successfully.");
     
     }
