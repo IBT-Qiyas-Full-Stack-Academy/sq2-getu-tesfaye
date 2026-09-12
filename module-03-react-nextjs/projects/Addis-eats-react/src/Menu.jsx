@@ -1,15 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 
-function Menu({cart, setCart}) {
+function Menu({cart, setCart, favorites, setFavorites}) {
 
     const [search, setSearch] = useState("");
 
-    const [category, setCategory] = useState("All");
+    
+    const [searchParams, setSearchParams] = useSearchParams();
+    const urlCategory = searchParams.get("category");
+   const [category, setCategory] = useState(urlCategory || "All");
 
     const [dishes, setDishes] = useState([]);
-
+    
     const [loading, setLoading] =useState(true);
 
     const [error, setError] = useState("");
@@ -45,13 +48,44 @@ function Menu({cart, setCart}) {
             onChange={(e) => setSearch(e.target.value)}></input>
 
             <div>
-                <button onClick={() => setCategory("All")}>All</button>
-                <button onClick={() => setCategory("Special")}>Special</button>
-                <button onClick={() => setCategory("Pizza")}>Pizza</button>
-                <button onClick={() => setCategory("Burgers")}>Burgers</button>
-                <button onClick={() => setCategory("Drinks")}>Drinks</button>
-                <button onClick={() => setCategory("Vegetables")}>Vegetables</button>
+                <button onClick={() => {
+                    setCategory("All");
+                    setSearchParams({category: 'All'});
+                }}>All</button>
+
+                <button onClick={() => {
+                    setCategory("Special");
+                    setSearchParams({ category: "Special"});
+                }}>Special</button>
+
+                <button onClick={() => {
+                    setCategory("Pizza");
+                    setSearchParams({ category: "Pizza"});
+                    }}>Pizza</button>
+                
+
+                <button onClick={() => {
+                    setCategory("Burgers");
+                    setSearchParams({category: "Burgers"});
+                }}>Burgers</button>
+
+                <button onClick={() => {
+                    setCategory("Drinks");
+                    setSearchParams({category: "Drinks"});
+                }}>Drinks</button>
+
+                <button onClick={() => {
+                    setCategory("Vegetables");
+                    setSearchParams({category: "Vegetables"});
+                }}>Vegetables</button>
             </div>
+
+            {filteredDishes.length === 0 && (
+                <p>no dishes found</p>
+            )}
+
+           
+
             {filteredDishes.map((dish) => (
                 <article key={dish.id}>
                     <img src={dish.image} alt={dish.name}
@@ -69,6 +103,20 @@ function Menu({cart, setCart}) {
                     <Link to={`/menu/${dish.id}`}>view Details</Link>
                     <br />
                     <button onClick={() => setCart([...cart,  { ...dish, quantity: 1}])}>Add to cart</button>
+
+                    <span onClick={() => {
+                        if (favorites.some((item) => item.id === dish.ld)) {
+                            setFavorites(
+                                favorites.filter((item) => item.id !== dish.id)
+                            );
+                        }else {
+                            setFavorites([...favorites, dish]);
+                        }
+                    }}>{favorites.some((item) => item.id === dish.id) ? "♥" : "♡"}</span>
+
+                    
+
+                    
 
                 </article>
             ))}
