@@ -8,7 +8,10 @@ import Checkout from './Checkout';
 import Orders from './Orders';
 import Header from './Header';
 import Favorites from './Favorites';
+import AdminLogin from './AdminLogin';
 import Admin from './Admin';
+import AdminMenu from './AdminMenu';
+import AdminOrders from './AdminOrders';
 
 
 
@@ -20,6 +23,7 @@ function App() {
   });
 
   const [favorites, setFavorites] = useState([]);
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     localStorage.setItem("addis-eats-cart", JSON.stringify(cart));
@@ -27,7 +31,8 @@ function App() {
 
   return (
     <BrowserRouter>
-    <Header cart={cart} />
+    <div className={theme}>
+    <Header cart={cart} theme={theme} setTheme={setTheme}/>
     <Routes>
       
       <Route path="/" element={<Home/>} />
@@ -43,10 +48,15 @@ function App() {
       <Route path="/checkout" element={<Checkout cart={cart} />} />
       <Route path="/orders" element={<Orders />} />
       <Route path="/favorites" element={<Favorites favorites={favorites} />} />
+      
+      <Route path="/login" element={<AdminLogin />} />
       <Route path="/admin" element={<Admin />} />
+      <Route path="/admin/Menu" element={<AdminMenu />} />
+      <Route path="/admin/orders" element={<AdminOrders />} />      
 
 
     </Routes>
+    </div>
     </BrowserRouter>
   )
 }

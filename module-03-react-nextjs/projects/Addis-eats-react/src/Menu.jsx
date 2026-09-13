@@ -32,8 +32,7 @@ function Menu({cart, setCart, favorites, setFavorites}) {
     }, []);
 
     const filteredDishes = dishes.filter((dish) => 
-    dish.name.toLowerCase().includes(search.toLowerCase()) &&
-    (category === "All" || dish.category === category)
+    dish.name.toLowerCase().includes(search.toLowerCase()) && (category === "All" || dish.category === category)
 );
 
     return (
@@ -47,47 +46,41 @@ function Menu({cart, setCart, favorites, setFavorites}) {
             <input type="search" placeholder="search dishes..." value={search}
             onChange={(e) => setSearch(e.target.value)}></input>
 
+             {filteredDishes.length === 0 && (
+                <p>no dishes found</p>
+            )}
+
             <div>
                 <button onClick={() => {
                     setCategory("All");
-                    setSearchParams({category: 'All'});
-                }}>All</button>
+                    setSearchParams({category: 'All'});   }}>All</button>
 
                 <button onClick={() => {
                     setCategory("Special");
-                    setSearchParams({ category: "Special"});
-                }}>Special</button>
+                    setSearchParams({ category: "Special"}); }}>Special</button>
 
                 <button onClick={() => {
                     setCategory("Pizza");
-                    setSearchParams({ category: "Pizza"});
-                    }}>Pizza</button>
+                    setSearchParams({ category: "Pizza"}); }}>Pizza</button>
                 
 
                 <button onClick={() => {
                     setCategory("Burgers");
-                    setSearchParams({category: "Burgers"});
-                }}>Burgers</button>
+                    setSearchParams({category: "Burgers"}); }}>Burgers</button>
 
                 <button onClick={() => {
                     setCategory("Drinks");
-                    setSearchParams({category: "Drinks"});
-                }}>Drinks</button>
+                    setSearchParams({category: "Drinks"}); }}>Drinks</button>
 
                 <button onClick={() => {
                     setCategory("Vegetables");
-                    setSearchParams({category: "Vegetables"});
-                }}>Vegetables</button>
+                    setSearchParams({category: "Vegetables"});  }}>Vegetables</button>
             </div>
-
-            {filteredDishes.length === 0 && (
-                <p>no dishes found</p>
-            )}
 
            
 
             {filteredDishes.map((dish) => (
-                <article key={dish.id}>
+                <div key={dish.id}>
                     <img src={dish.image} alt={dish.name}
                     className="dish-image"/>
 
@@ -95,14 +88,13 @@ function Menu({cart, setCart, favorites, setFavorites}) {
                     <p>{dish.description}</p>
                     <p>{dish.price} ETB</p>
 
-                    <ul>
-                        {dish.ingredients.map((ingredient) => (
-                            <li key={ingredient}>{ingredient}</li>
-                        ))}
-                    </ul>
+                    
                     <Link to={`/menu/${dish.id}`}>view Details</Link>
+
                     <br />
+
                     <button onClick={() => setCart([...cart,  { ...dish, quantity: 1}])}>Add to cart</button>
+
 
                     <span onClick={() => {
                         if (favorites.some((item) => item.id === dish.ld)) {
@@ -110,15 +102,13 @@ function Menu({cart, setCart, favorites, setFavorites}) {
                                 favorites.filter((item) => item.id !== dish.id)
                             );
                         }else {
-                            setFavorites([...favorites, dish]);
-                        }
-                    }}>{favorites.some((item) => item.id === dish.id) ? "♥" : "♡"}</span>
+                            setFavorites([...favorites, dish]); }  }}>{favorites.some((item) => item.id === dish.id) ? "♥" : "♡"}</span>
 
                     
 
                     
 
-                </article>
+                </div>
             ))}
 
         </main>
