@@ -36,51 +36,36 @@ function Menu({cart, setCart, favorites, setFavorites}) {
 );
 
     return (
-        <main>
+        <main className="menu-page">
             <h1>Our Menu</h1>
 
             {loading && <p>Loading...</p>}
 
             {error && <p>{error}</p>}
-
-            <input type="search" placeholder="search dishes..." value={search}
-            onChange={(e) => setSearch(e.target.value)}></input>
+  <input type="search" placeholder="search dishes..." value={search}  onChange={(e) => setSearch(e.target.value)}></input>
 
              {filteredDishes.length === 0 && (
                 <p>no dishes found</p>
             )}
 
             <div>
-                <button onClick={() => {
-                    setCategory("All");
-                    setSearchParams({category: 'All'});   }}>All</button>
+ <button onClick={() => {  setCategory("All"); setSearchParams({category: 'All'});   }}>All</button>
 
-                <button onClick={() => {
-                    setCategory("Special");
-                    setSearchParams({ category: "Special"}); }}>Special</button>
+  <button onClick={() => { setCategory("Special"); setSearchParams({ category: "Special"}); }}>Special</button>
 
-                <button onClick={() => {
-                    setCategory("Pizza");
-                    setSearchParams({ category: "Pizza"}); }}>Pizza</button>
+<button onClick={() => { setCategory("Pizza"); setSearchParams({ category: "Pizza"}); }}>Pizza</button>
                 
+<button onClick={() => { setCategory("Burgers"); setSearchParams({category: "Burgers"}); }}>Burgers</button>
 
-                <button onClick={() => {
-                    setCategory("Burgers");
-                    setSearchParams({category: "Burgers"}); }}>Burgers</button>
+ <button onClick={() => { setCategory("Drinks");  setSearchParams({category: "Drinks"}); }}>Drinks</button>
 
-                <button onClick={() => {
-                    setCategory("Drinks");
-                    setSearchParams({category: "Drinks"}); }}>Drinks</button>
-
-                <button onClick={() => {
-                    setCategory("Vegetables");
-                    setSearchParams({category: "Vegetables"});  }}>Vegetables</button>
+ <button onClick={() => {setCategory("Vegetables"); setSearchParams({category: "Vegetables"});  }}>Vegetables</button>
             </div>
 
            
-
+           <div className="dish-grid">
             {filteredDishes.map((dish) => (
-                <div key={dish.id}>
+                <div key={dish.id} className="dish-card">
                     <img src={dish.image} alt={dish.name}
                     className="dish-image"/>
 
@@ -96,20 +81,19 @@ function Menu({cart, setCart, favorites, setFavorites}) {
                     <button onClick={() => setCart([...cart,  { ...dish, quantity: 1}])}>Add to cart</button>
 
 
-                    <span onClick={() => {
-                        if (favorites.some((item) => item.id === dish.ld)) {
+                    <span className="favorite-button" onClick={() => {
+                        if (favorites.some((item) => item.id === dish.id)) {
                             setFavorites(
                                 favorites.filter((item) => item.id !== dish.id)
                             );
                         }else {
                             setFavorites([...favorites, dish]); }  }}>{favorites.some((item) => item.id === dish.id) ? "♥" : "♡"}</span>
-
-                    
-
-                    
+ 
 
                 </div>
             ))}
+
+            </div>
 
         </main>
             

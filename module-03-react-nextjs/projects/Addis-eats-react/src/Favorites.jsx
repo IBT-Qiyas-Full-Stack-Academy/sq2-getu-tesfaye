@@ -1,11 +1,9 @@
-
-
-function Favorites({favorites}) {
+function Favorites() {
     return (
-        <div>
+        <div className="favorites-page">
             <h1>My Favorites</h1>
-            <p>your favorite dishes will appear here.</p>
         </div>
     );
 }
+
 export default Favorites;

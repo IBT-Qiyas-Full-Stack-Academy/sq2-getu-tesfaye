@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function Cart({ cart, setCart }) {
     return (
-        <div>
+        <div className="cart-page">
             <h1>Your cart</h1>
 
             {cart.length === 0 ? (
@@ -10,22 +10,24 @@ function Cart({ cart, setCart }) {
             ) : (
                 <>
                     {cart.map((item) => (
-                        <div key={item.id}>
+                        <div key={item.id}className="cart-item">
                             <h3>{item.name}</h3>
                             <p>price: {item.price} ETB</p>
                             <button
-                                onClick={() => {
-                                    const updatedCart = cart.map((cartItem) =>
-                                        cartItem.id === item.id ? 
-                                    { ...cartItem, quantity: cartItem.quantity > 1 ? 
-                                        cartItem.quantity - 1 : 1,}  : cartItem
+                                onClick={() => { 
+    const updatedCart = item.quantity === 1
+        ? cart.filter((cartItem) => cartItem.id !== item.id)
+        : cart.map((cartItem) => 
+            cartItem.id === item.id
+                ? { ...cartItem, quantity: cartItem.quantity - 1 }
+                : cartItem
                                     );
 
                                     setCart(updatedCart);
                                 }}
                             > - </button>
                             <span>{item.quantity}</span>
-                            <button
+<button
                                 onClick={() => {
                                     const updatedCart = cart.map((cartItem) =>
                                         cartItem.id === item.id  ? 
@@ -34,12 +36,7 @@ function Cart({ cart, setCart }) {
                                     setCart(updatedCart);
                                 }}
                             > + </button>
-                            <button
-                                onClick={() => {
-                                    const updatedCart = cart.filter((cartItem) => cartItem.id !== item.id);
-                                    setCart(updatedCart);
-                                }}
-                            > Remove </button>
+  <button onClick={() => {  const updatedCart = cart.filter((cartItem) => cartItem.id !== item.id);   setCart(updatedCart); }} > Remove </button>
                         </div>
                     ))}
 

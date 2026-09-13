@@ -12,6 +12,7 @@ import AdminLogin from './AdminLogin';
 import Admin from './Admin';
 import AdminMenu from './AdminMenu';
 import AdminOrders from './AdminOrders';
+import Footer from './footer';
 
 
 
@@ -31,7 +32,7 @@ function App() {
 
   return (
     <BrowserRouter>
-    <div className={theme}>
+    <div className={theme + "-theme"}>
     <Header cart={cart} theme={theme} setTheme={setTheme}/>
     <Routes>
       
@@ -51,11 +52,12 @@ function App() {
       
       <Route path="/login" element={<AdminLogin />} />
       <Route path="/admin" element={<Admin />} />
-      <Route path="/admin/Menu" element={<AdminMenu />} />
+      <Route path="/admin/menu" element={<AdminMenu />} />
       <Route path="/admin/orders" element={<AdminOrders />} />      
 
 
     </Routes>
+    <Footer />
     </div>
     </BrowserRouter>
   )

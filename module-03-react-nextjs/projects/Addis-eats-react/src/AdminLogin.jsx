@@ -14,6 +14,7 @@ function AdminLogin() {
         event.preventDefault();
 
         if (username === "getu" && password === "getu@432") {
+            sessionStorage.setItem("adminLoggedIn", "true");
             navigate("/admin");
         } else {
             alert("Invalid username or password");
@@ -21,7 +22,7 @@ function AdminLogin() {
     };
 
     return (
-        <div>
+        <div className="admin-login-page">
 
             <form onSubmit={handleLogin}>
                 <input type="text" placeholder="username" value={username} 

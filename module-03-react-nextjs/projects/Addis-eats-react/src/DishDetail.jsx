@@ -23,7 +23,7 @@ function DishDetail({cart, setCart}) {
 
     if (!dish) {
         return (
-            <main>
+            <main className="dish-detail">
                 <h2>Dish not found</h2>
                 <Link to="/menu">Back to Menu</Link>
             </main>
@@ -31,9 +31,9 @@ function DishDetail({cart, setCart}) {
     }
 
     return (
-        <main>
+        <main className="dish-detail">
             <img src={dish.image} alt={dish.name}
-            className="dish-image"/>
+            className="dish-detail-image"/>
 
             <h1>{dish.name}</h1>
             <p>{dish.description}</p>

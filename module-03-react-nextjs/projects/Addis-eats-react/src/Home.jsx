@@ -1,11 +1,22 @@
-
-
 function Home() {
     return (
-        <div>
-            <h1>Welcome to Addis Eats</h1>
-            <p>Delicious food in Addis Ababa</p>
+        <div className="home">
+            <video
+                className="home-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+            >
+                <source src="/images/fruits.mp4" type="video/mp4" />
+            </video>
+
+            <div className="home-content">
+                <h1>Welcome to Addis Eats</h1>
+                
+            </div>
         </div>
     );
 }
+
 export default Home;

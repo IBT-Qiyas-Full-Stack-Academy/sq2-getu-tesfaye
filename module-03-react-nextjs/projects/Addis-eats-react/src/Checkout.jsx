@@ -43,7 +43,7 @@ function Checkout({cart}) {
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     return (
-        <div>
+        <div className="checkout-page">
             <form onSubmit={handleSubmit}>
             <h1>Checkout</h1>
 
@@ -64,7 +64,7 @@ function Checkout({cart}) {
             
 
             {cart.map((item) => (
-                <div key={item.id}>
+                <div key={item.id}className="checkout-item">
                     <h3>{item.name}</h3>
                     <p>price: {item.price}</p>
                     <p>quantity: {item.quantity}</p>
