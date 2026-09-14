@@ -1,5 +1,6 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+
 import Home from './Home';
 import Menu from './Menu';
 import DishDetail from './DishDetail';
@@ -15,8 +16,10 @@ import AdminOrders from './AdminOrders';
 import Footer from './footer';
 
 
+function AppContent() {
 
-function App() {
+  const location = useLocation();
+  const isAdminPage = location.pathname.startsWith("/admin");
 
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("addis-eats-cart");
@@ -31,36 +34,78 @@ function App() {
   }, [cart]);
 
   return (
-    <BrowserRouter>
     <div className={theme + "-theme"}>
-    <Header cart={cart} theme={theme} setTheme={setTheme}/>
-    <Routes>
-      
-      <Route path="/" element={<Home/>} />
-      <Route path="/menu" element={
-        <Menu 
-        cart={cart} 
-        setCart={setCart} 
-        favorites={favorites} 
-        setFavorites={setFavorites}/>} />
 
-      <Route path="/menu/:id" element={<DishDetail cart={cart} setCart={setCart}/>} />
-      <Route path="/cart" element={<Cart cart={cart} setCart={setCart}/>} />
-      <Route path="/checkout" element={<Checkout cart={cart} />} />
-      <Route path="/orders" element={<Orders />} />
-      <Route path="/favorites" element={<Favorites favorites={favorites} />} />
-      
-      <Route path="/login" element={<AdminLogin />} />
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/admin/menu" element={<AdminMenu />} />
-      <Route path="/admin/orders" element={<AdminOrders />} />      
+      {!isAdminPage && (
+        <Header
+          cart={cart}
+          theme={theme}
+          setTheme={setTheme}
+        />
+      )}
 
+      <Routes>
 
-    </Routes>
-    <Footer />
+        <Route path="/" element={<Home />} />
+
+        <Route
+          path="/menu"
+          element={
+            <Menu
+              cart={cart}
+              setCart={setCart}
+              favorites={favorites}
+              setFavorites={setFavorites}
+            />
+          }
+        />
+
+        <Route
+          path="/menu/:id"
+          element={<DishDetail cart={cart} setCart={setCart} />}
+        />
+
+        <Route
+          path="/cart"
+          element={<Cart cart={cart} setCart={setCart} />}
+        />
+
+        <Route
+          path="/checkout"
+          element={<Checkout cart={cart} />}
+        />
+
+        <Route path="/orders" element={<Orders />} />
+
+        <Route
+          path="/favorites"
+          element={<Favorites favorites={favorites} />}
+        />
+
+        <Route path="/login" element={<AdminLogin />} />
+
+        <Route path="/admin" element={<Admin />} />
+
+        <Route path="/admin/menu" element={<AdminMenu />} />
+
+        <Route path="/admin/orders" element={<AdminOrders />} />
+
+      </Routes>
+
+      <Footer />
+
     </div>
-    </BrowserRouter>
-  )
+  );
 }
-  
+
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+
 export default App;

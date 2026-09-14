@@ -26,8 +26,12 @@ main {
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    background: white;
+    background: darkgreen;
     border-bottom: 1px solid lightgray;
+     position: sticky;
+    top: 0;
+    z-index: 1000;
+
 
 }
 .logo {
@@ -42,9 +46,15 @@ main {
 .nav-links a {
     color: #333;
     font-weight: 500;
+    text-decoration: none;
+    padding: 12px 20px;
+    border: 1px solid white;
+    border-radius: 10px;
+    background-color: transparent;
 }
 .nav-links a:hover {
-    color: #e67e22;
+    color: white;
+    background-color: #c9362b;
 }
 
 .home {
@@ -698,9 +708,11 @@ main button {
    ========================= */
 
 .admin-menu-page {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 20px;
+    min-height: 100vh;
+    margin-left: 280px;
+    padding: 50px;
+    box-sizing: border-box;
+    background-color: #f7f4f1;
 }
 
 .admin-menu-page > h1 {
@@ -806,35 +818,91 @@ main button {
 /* Dish cards */
 
 .admin-dish-card {
-    display: inline-block;
-    vertical-align: top;
-    width: calc(25% - 18px);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px, 20px;
     box-sizing: border-box;
-    margin: 0 18px 20px 0;
-    padding: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    transition: 0.3s;
+    background-color: white;
+    border: 1px solid #e2d8d1;
+    border-radius: 12px;
+    gap: 20px;
 }
+
 
 .admin-dish-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .admin-dish-image {
-    width: 100%;
-    height: 180px;
+    width: 100px;
+    height: 70px;
     object-fit: cover;
     border-radius: 8px;
+    flex-shrink: 0;
+   
 }
 
 .admin-dish-card h3 {
-    margin: 12px 0 8px;
+    width: 25opx;
+    margin: 0;
 }
 
-.admin-dish-card p {
-    margin: 6px 0;
+.admin-dish-card .category {
+    width: 150px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.admin-dish-card .price {
+    width: 150px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.admin-content {
+    margin-left: 280px;
+    min-height: 100vh;
+    background-color: #f7f4f1;
+    padding: 50px;
+    box-sizing: border-box;
+    background-color: #f7f4f1;
+}
+.admin-content > p {
+    display: inline-block;
+    width: 18%;
+    min-height: 100px;
+    margin: 0 15px 20px 0;
+    padding: 25px;
+    box-sizing: border-box;
+
+    background-color: white;
+    border: 1px solid #e2d8d1;
+    border-radius: 12px;
+
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    vertical-align: top;
+}
+.admin-content a {
+    display: inline-block;
+    padding: 12px 22px;
+    margin-right: 12px;
+    background-color: #c9362b;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.admin-content a:hover {
+    background-color: #a92b23;
+    transform: translateY(-2px);
 }
 
 /* Edit and Delete */
@@ -849,11 +917,19 @@ main button {
 }
 
 .admin-dish-card button:hover {
-    transform: scale(1.05);
+    opacity: 0.8;
 }
 
 .admin-dish-card button:active {
     transform: scale(0.95);
+}
+.admin-dish-card button:first-of-type {
+    background-color: #f0a500;
+    color: white;
+}
+.admin-dish-card button:last-of-type {
+    background-color: #d9534f;
+    color: white;
 }
 
 /* Tablet */
@@ -880,6 +956,7 @@ main button {
         display: block;
         width: 100%;
         margin-right: 0;
+
     }
 
     .admin-dish-image {
@@ -1115,4 +1192,151 @@ main button {
         flex-direction: column;
         gap: 10px;
     }
+}
+/* =========================
+   ADMIN SIDEBAR
+   ========================= */
+
+.admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 280px;
+    height: 100vh;
+
+    background-color: blueviolet;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.admin-logo {
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 30px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    border-bottom: 1px solid #4b2a20;
+}
+
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar nav a {
+    padding: 18px 28px;
+
+    color: #ddd;
+    text-decoration: none;
+
+    font-size: 18px;
+
+    transition: 0.3s;
+}
+
+.admin-sidebar nav a:hover {
+    background-color: #5b2419;
+    color: white;
+}
+
+.admin-logout {
+    margin-top: auto;
+    padding: 25px;
+
+    color: #ddd;
+    font-size: 17px;
+}
+
+
+/* Small screen */
+
+@media (max-width: 768px) {
+
+    .admin-sidebar {
+        position: relative;
+        width: 100%;
+        height: 70px;
+
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .admin-logo {
+        height: 70px;
+        margin-right: 20px;
+        padding: 0 20px;
+        border-bottom: none;
+    }
+
+    .admin-sidebar nav {
+        flex-direction: row;
+    }
+
+    .admin-sidebar nav a {
+        padding: 10px 15px;
+    }
+
+    .admin-logout {
+        margin-top: 0;
+        margin-left: auto;
+        padding: 20px;
+    }
+}
+.admin-search {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+.admin-menu-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 20px 0;
+}
+.admin-menu-page > h1 {
+    margin-bottom: 10px;
+}
+.admin-dish-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-weight: bold;
+}
+
+.admin-dish-header span:nth-child(1) {
+    width: 100px;
+}
+
+.admin-dish-header span:nth-child(2) {
+    width: 220px;
+}
+
+.admin-dish-header span:nth-child(3) {
+    width: 150px;
+}
+
+.admin-dish-header span:nth-child(4) {
+    width: 150px;
+}
+
+.admin-dish-header span:nth-child(5) {
+    width: 150px;
 }

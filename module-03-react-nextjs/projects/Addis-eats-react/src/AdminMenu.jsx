@@ -6,9 +6,10 @@ function AdminMenu() {
     const [showForm, setShowForm] = useState(false);
     const [name, setName] = useState("");
     const [price, setPrice] = useState("");
-    const [description, setDescription] = useState("");
+    const [category, setCategory] = useState("");
     const [image, setImage] = useState("");
     const [editingDish, setEditingDish] = useState(null);
+    const [search, setSearch] = useState("");
    
     
 
@@ -27,9 +28,9 @@ function AdminMenu() {
    function handleSubmit(e) {
     e.preventDefault();
     
-    const newDish = { id: Date.now(), name: name, price: Number(price), description: description, image: image};
+    const newDish = { id: Date.now(), name: name, price: Number(price), category: category, image: image};
 
-    setDishes([...dishes, newDish]); setName(""); setPrice(""); setDescription(""); setImage("");}
+    setDishes([...dishes, newDish]); setName(""); setPrice(""); setCategory(""); setImage("");}
 
     function handleUpdate() { 
     setDishes(
@@ -53,10 +54,19 @@ function handleDelete(id) {
  
     return (
         <div className="admin-menu-page">
-            <h1>Manage Menu</h1>
+            <h1>Dishes</h1>
+            <div className="admin-menu-top">
+            <input
+    type="text"
+    placeholder="Search dishes..."
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+    className="admin-search"
+/>
 
 
             <button className="add-dish-button" onClick={() => setShowForm(true)}>Add new Dish</button>
+            </div>
 
             {showForm && (
                 <form className="dish-form" onSubmit={handleSubmit}>
@@ -68,9 +78,9 @@ function handleDelete(id) {
                     <input placeholder="price" value={price}
                     onChange={(e) => setPrice(e.target.value)}/>
                     <br/>
-                    <label>dish Description</label>
-                    <input placeholder="description" value={description}
-                    onChange={(e) => setDescription(e.target.value)}/>
+                    <label>category</label>
+                    <input placeholder="category" value={category}
+                    onChange={(e) => setCategory(e.target.value)}/>
                     <br/>
                     <label>Image path</label>
                     <input placeholder="image" value={image} 
@@ -99,19 +109,35 @@ function handleDelete(id) {
      <button type="button" onClick={handleUpdate}> Update Dish</button>
  </div>
  )}
+
+ <div className="admin-dish-header">
+    <span>Image</span>
+    <span>Name</span>
+    <span>Category</span>
+    <span>Price</span>
+    <span>Actions</span>
+</div>
             
-    
-      {dishes.map((dish) => (
+    {dishes
+    .filter((dish) =>
+        dish.name.toLowerCase().includes(search.toLowerCase())
+)
+      .map((dish) => (
             <div key={dish.id} className="admin-dish-card">
               <img className="admin-dish-image" src={dish.image} alt={dish.name}/>
 
         <h3>{dish.name}</h3>
-        <p>{dish.description}</p>
-        <p>price: {dish.price} ETB</p>
+
+        <p className="category">{dish.category}</p>
+
+        <p className="price">price:ETB {dish.price.toFixed(2)} </p>
+
+        <div className="admin-dish-actions">
 
         <button onClick={() => setEditingDish(dish)}> Edit  </button>
 
         <button onClick={() => handleDelete(dish.id)}>  Delete </button>
+        </div>
     </div>
 ))}
         </div>

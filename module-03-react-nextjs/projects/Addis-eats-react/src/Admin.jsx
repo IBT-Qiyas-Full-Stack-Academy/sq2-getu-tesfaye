@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import AdminSidebar from "./AdminSidebar";
+
 
 function Admin() {
 
@@ -30,7 +32,9 @@ function Admin() {
         : "No orders";
 
     return (
-        <div className="admin-page">
+        <>
+        <AdminSidebar />
+        <div className="admin-content">
 
             <h1>Admin Dashboard</h1>
 
@@ -61,6 +65,7 @@ function Admin() {
             </Link>
 
         </div>
+        </>
     );
 }
 
