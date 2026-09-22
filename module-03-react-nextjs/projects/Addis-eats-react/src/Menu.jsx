@@ -20,10 +20,13 @@ function Menu({cart, setCart, favorites, setFavorites}) {
     useEffect(() => {
         fetch("/menu-data.json")
         .then((response) => response.json())
-        .then((data) => {
-            setDishes(data);
-            setLoading(false);
-        })
+       .then((data) => {
+    setDishes(data);
+
+    setTimeout(() => {
+        setLoading(false);
+    }, 1000);
+})
         .catch((error) => {
             setError("failed to load dishes.");
             setLoading(false);
@@ -39,7 +42,15 @@ function Menu({cart, setCart, favorites, setFavorites}) {
         <main className="menu-page">
             <h1>Our Menu</h1>
 
-            {loading && <p>Loading...</p>}
+            {loading && (
+    <div className="skeleton-grid">
+        <div className="skeleton-card"></div>
+        <div className="skeleton-card"></div>
+        <div className="skeleton-card"></div>
+        <div className="skeleton-card"></div>
+    </div>
+)}
+
 
             {error && <p>{error}</p>}
   <input type="search" placeholder="search dishes..." value={search}  onChange={(e) => setSearch(e.target.value)}></input>
@@ -49,7 +60,7 @@ function Menu({cart, setCart, favorites, setFavorites}) {
             )}
 
             <div>
- <button onClick={() => {  setCategory("All"); setSearchParams({category: 'All'});   }}>All</button>
+ <button onClick={() => {  setCategory("All"); setSearchParams({category: 'All'}); }}>All</button>
 
   <button onClick={() => { setCategory("Special"); setSearchParams({ category: "Special"}); }}>Special</button>
 

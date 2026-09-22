@@ -13,30 +13,21 @@ function Cart({ cart, setCart }) {
                         <div key={item.id}className="cart-item">
                             <h3>{item.name}</h3>
                             <p>price: {item.price} ETB</p>
-                            <button
-                                onClick={() => { 
-    const updatedCart = item.quantity === 1
-        ? cart.filter((cartItem) => cartItem.id !== item.id)
-        : cart.map((cartItem) => 
-            cartItem.id === item.id
-                ? { ...cartItem, quantity: cartItem.quantity - 1 }
-                : cartItem
-                                    );
+ <button   onClick={() => { 
+    const updatedCart = item.quantity === 1  ? cart.filter((cartItem) => 
+        cartItem.id !== item.id)  : cart.map((cartItem) => 
+            cartItem.id === item.id  ? { ...cartItem, quantity: cartItem.quantity - 1 } : cartItem  );
 
                                     setCart(updatedCart);
                                 }}
                             > - </button>
                             <span>{item.quantity}</span>
-<button
-                                onClick={() => {
-                                    const updatedCart = cart.map((cartItem) =>
-                                        cartItem.id === item.id  ? 
-                                    { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem );
-
-                                    setCart(updatedCart);
-                                }}
-                            > + </button>
-  <button onClick={() => {  const updatedCart = cart.filter((cartItem) => cartItem.id !== item.id);   setCart(updatedCart); }} > Remove </button>
+<button  onClick={() => {
+                          const updatedCart = cart.map((cartItem) =>
+                         cartItem.id === item.id  ? 
+                      { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem );  
+                      setCart(updatedCart);  }}   > + </button>
+<button onClick={() => {  const updatedCart = cart.filter((cartItem) => cartItem.id !== item.id);   setCart(updatedCart); }} > Remove </button>
                         </div>
                     ))}
 

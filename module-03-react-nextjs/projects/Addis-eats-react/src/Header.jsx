@@ -5,7 +5,7 @@ function Header({cart, theme, setTheme})  {
 
         <header className="header-section">
             <div className="logo">
-                <span>Addis Eats</span>
+                <span>Addis <span></span> Eats</span>
             </div>
 
             <nav className="nav-links">
