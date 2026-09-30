@@ -27,7 +27,7 @@ export default function AdminLogin() {
         <input
           name="username"
           type="text"
-          placeholder="getu"
+          placeholder="input username"
         />
       </label>
 
@@ -36,7 +36,7 @@ export default function AdminLogin() {
         <input
           name="password"
           type="password"
-          placeholder="getu@4321"
+          placeholder="input password"
         />
       </label>
 

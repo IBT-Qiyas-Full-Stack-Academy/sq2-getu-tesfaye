@@ -28,8 +28,8 @@ export async function handleAppAction(prevState, formData) {
     }
 
     if (
-      username !== "admin" ||
-      password !== "1234"
+      username !== "getu" ||
+      password !== "getu1234"
     ) {
       return {
         success: false,

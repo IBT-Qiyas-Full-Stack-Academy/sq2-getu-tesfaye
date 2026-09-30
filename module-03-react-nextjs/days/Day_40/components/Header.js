@@ -57,7 +57,7 @@ export default function Header() {
 
       {/* right */}
       <div className="header-admin">
-        <Link href="/login">Admin</Link>
+        <Link href="/login">admin</Link>
       </div>
     </header>
   );
