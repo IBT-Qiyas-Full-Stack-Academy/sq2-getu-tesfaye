@@ -1,30 +1,75 @@
 
 "use client";
 
+
+import { supabase } from "@/lib/supabaseClient";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
 
 export default function BookingsPage() {
     const searchParams = useSearchParams();
     const carId = searchParams.get("carId");
+
+    const [cars, setCars] = useState([]);
+    useEffect(() => {
+        fetch("/cars.json")
+            .then((response) => response.json())
+            .then((data) => setCars(data))
+            .catch((error) => console.error("Error loading cars:", error));
+    }, []);
+    const selectedCar = cars.find((car) => car.id === Number(carId));
+
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [customerName, setCustomerName] = useState("");
 
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const bookingDetails = {
-            carId,
-            customerName: e.target.customerName.value,
-            startDate,
-            endDate,
-        };
+        if (!carId || !Number.isInteger(Number(carId)) || Number(carId) <= 0) {
+            alert("Please select a valid car.");
+            return;
+        }
 
-        console.log("Booking request:", bookingDetails);
+        const form = e.currentTarget;
+        const customerName = form.elements.namedItem("customerName").value.trim();
 
-        alert("Booking request submitted successfully!");
+        if (!startDate || !endDate || startDate < new Date().toLocaleDateString("en-CA")) {
+            alert("Please select valid rental dates.");
+            return;
+        }
+
+        if (endDate < startDate) {
+            alert("Return date cannot be before pick-up date.");
+            return;
+        }
+
+        const { error } = await supabase.from("bookings").insert({
+            customer_name: customerName,
+            car_id: Number(carId),
+            start_date: startDate,
+            end_date: endDate,
+            status: "pending",
+        });
+
+        if (error) {
+            console.error("Booking error:", error);
+            alert("Booking failed: " + error.message);
+            return;
+        }
+
+        alert("Booking request saved successfully!");
+
+        form.reset();
+        setCustomerName("");
+        setStartDate("");
+        setEndDate("");
     };
+
 
 
     return (
@@ -73,7 +118,35 @@ export default function BookingsPage() {
                 />
 
 
-                <p>Selected Car ID: {carId || "No car selected"}</p>
+
+                {selectedCar ? (
+                    <div className="selected-car">
+                        <Image
+                            src={selectedCar.image}
+                            alt={selectedCar.name}
+                            width={400}
+                            height={250}
+                            className="selected-car-image"
+                        />
+                        <h2>{selectedCar.name}</h2>
+                        <p>Category: {selectedCar.category}</p>
+                        <p>Price: {selectedCar.price}</p>
+                    </div>
+                ) : (
+
+                    <div className="no-selected-car">
+                        <p>
+                            {carId
+                                ? "Loading selected car..."
+                                : "Please select a car first."}
+                        </p>
+
+                        <Link href="/cars" className="select-car-button">
+                            Select a Car
+                        </Link>
+                    </div>
+
+                )}
 
                 <button type="submit">Request Booking</button>
             </form>
