@@ -11,6 +11,12 @@
   background: #0b1220;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  left: 0;
+  box-sizing: border-box;
 }
 
 /*right: Admin Login */
@@ -633,3 +639,443 @@
   overflow: hidden;
 }
 
+
+/* ========================================
+   SHEGGAR WHEELS — CARS PAGE
+======================================== */
+
+.car-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 1200px;
+  margin: 30px auto 40px;
+  padding: 0 24px;
+}
+
+.car-filters input[type="search"] {
+  width: 100%;
+  max-width: 520px;
+  padding: 16px 20px;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  background: white;
+  color: #172033;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 6px 20px rgba(15, 35, 70, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.car-filters input[type="search"]::placeholder {
+  color: #8994a7;
+}
+
+.car-filters input[type="search"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.category-buttons button {
+  padding: 11px 22px;
+  border: 1px solid #dce3ed;
+  border-radius: 30px;
+  background: white;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.category-buttons button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.category-buttons button.active {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: white;
+  box-shadow: 0 6px 15px rgba(29, 78, 216, 0.24);
+}
+
+/* Cars grid */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 70px;
+  align-items: stretch;
+}
+
+.car-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8edf4;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(15, 35, 70, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(15, 35, 70, 0.15);
+}
+
+.car-card-link {
+  display: block;
+  overflow: hidden;
+  background: #eef2f7;
+}
+
+.car-page-image {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.car-card:hover .car-page-image {
+  transform: scale(1.06);
+}
+
+.car-details {
+  padding: 23px;
+}
+
+.car-category {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: #eaf1ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.car-details h2 {
+  margin: 0 0 12px;
+  color: #14213d;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.car-details > p:not(.car-category) {
+  color: #697586;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.car-details > p:last-of-type {
+  margin-top: 18px;
+  color: #1746a2;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.car-details span {
+  display: inline-block;
+  margin-top: 8px;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.car-details span:hover {
+  color: #102d73;
+}
+
+/* No cars found */
+
+.no-cars-found {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  padding: 55px 24px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 20px;
+  background: #f8fafc;
+  color: #64748b;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   CAR DETAILS PAGE
+======================================== */
+
+.car-details-page {
+  max-width: 1100px;
+  margin: 45px auto 80px;
+  padding: 0 24px;
+  color: #172033;
+}
+
+.car-details-page > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  border-radius: 26px;
+  background: #eef2f7;
+  box-shadow: 0 18px 45px rgba(15, 35, 70, 0.14);
+}
+
+.car-details-page > p:first-of-type {
+  display: inline-block;
+  margin: 28px 0 10px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #eaf1ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.car-details-page h1 {
+  margin: 8px 0 18px;
+  color: #14213d;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.car-details-page > p:not(:first-of-type) {
+  max-width: 760px;
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.car-details-page a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 14px 24px;
+  border: 1px solid #1d4ed8;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.car-details-page a:hover {
+  transform: translateY(-2px);
+  background: #173ca8;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .car-page-image {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .car-filters {
+    margin-top: 22px;
+    padding: 0 16px;
+  }
+
+  .category-buttons {
+    gap: 8px;
+  }
+
+  .category-buttons button {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 0 16px 45px;
+  }
+
+  .car-page-image {
+    height: 230px;
+  }
+
+  .car-details {
+    padding: 20px;
+  }
+
+  .car-details h2 {
+    font-size: 21px;
+  }
+
+  .car-details-page {
+    margin-top: 25px;
+    padding: 0 16px;
+  }
+
+  .car-details-page > img {
+    border-radius: 18px;
+  }
+
+  .car-details-page h1 {
+    font-size: 32px;
+  }
+
+  .car-details-page > p:not(:first-of-type) {
+    font-size: 15px;
+  }
+}
+
+
+/* Cars page heading and introduction */
+
+main > h1 {
+  margin: 55px 20px 14px;
+  color: #14213d;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+main > h1 + p {
+  max-width: 650px;
+  margin: 0 auto 32px;
+  padding: 0 20px;
+  color: #64748b;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Open Sans';
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  main > h1 {
+    margin-top: 35px;
+    font-size: 34px;
+    letter-spacing: -0.8px;
+  }
+
+  main > h1 + p {
+    font-size: 15px;
+  }
+}
+
+.book-car-button {
+  display: inline-block;
+  margin: 20px 0 20px 20px;
+  padding: 13px 26px;
+  background: navy;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.book-car-button:hover {
+  background: blue;
+}
+
+.booking-page {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 30px 20px;
+}
+
+.booking-page h1 {
+  color: navy;
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.booking-page > p {
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.booking-form label {
+  color: #14213d;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.booking-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+.booking-form button {
+  margin-top: 15px;
+  padding: 14px;
+  background: navy;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-form button:hover {
+  background: blue;
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    margin: 25px auto;
+    padding: 20px 15px;
+  }
+
+  .booking-form {
+    padding: 20px;
+  }
+}

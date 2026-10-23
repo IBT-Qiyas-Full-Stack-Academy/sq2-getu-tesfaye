@@ -3,34 +3,6 @@ export default function Home() {
 
   return (
     <main>
-      <nav className="navbar">
-        <span className="logo">
-          <span className="logo-icon">S</span>
-          <span className="logo-text">
-            Sheggar <span className="logo-accent">Wheels</span>
-          </span>
-        </span>
-
-        <div className="navbar-middle">
-          <div className="nav-links">
-            <a href="/">Home</a>
-            <a href="/cars">Cars</a>
-            <a href="/bookings">Bookings</a>
-          </div>
-
-          <div className="nav-auth">
-            <a href="/signin">Sign In</a>
-            <a href="/signup" className="signup-button">Sign Up</a>
-          </div>
-        </div>
-
-        <a href="/admin/login" className="admin-login-link">
-          Admin Login
-        </a>
-
-
-      </nav>
-
 
       <section className="hero">
         <div className="hero-content">
