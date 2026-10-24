@@ -16,6 +16,8 @@ export default function Navbar() {
           <Link href="/">Home</Link>
           <Link href="/cars">Cars</Link>
           <Link href="/bookings">Bookings</Link>
+          <Link href="/my-bookings">Renter-Dashboard</Link>
+          <Link href="/owner-dashboard">Owner-Dashboard</Link>
         </div>
 
         <div className="nav-auth">

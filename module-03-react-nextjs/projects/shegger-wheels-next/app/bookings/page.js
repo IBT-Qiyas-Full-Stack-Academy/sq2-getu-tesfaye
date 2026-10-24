@@ -41,9 +41,7 @@ export default function BookingsPage() {
       }
 
       setUser(data.user);
-      setCustomerName(
-        data.user.user_metadata?.full_name || ""
-      );
+     setCustomerName("");
       setAuthLoading(false);
     }
 
@@ -52,8 +50,15 @@ export default function BookingsPage() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event) => {
+
       if (event === "SIGNED_OUT" && active) {
-        router.replace("/signin");
+        const requestedPath =
+          "/bookings" +
+          (carId ? `?carId=${encodeURIComponent(carId)}` : "");
+
+        router.replace(
+          `/signin?next=${encodeURIComponent(requestedPath)}`
+        );
       }
     });
 
@@ -85,6 +90,18 @@ export default function BookingsPage() {
   const selectedCar = cars.find(
     (car) => String(car.id) === String(carId)
   );
+
+
+  async function handleSignOut() {
+    setError("");
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      setError("Could not sign out. Please try again.");
+    }
+  }
+
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -173,8 +190,22 @@ export default function BookingsPage() {
 
   return (
     <main className="booking-page">
-      <h1>Book Your Car</h1>
-      <p>Choose your dates and submit your booking request.</p>
+
+      <div className="booking-header">
+        <div>
+          <h1>Book Your Car</h1>
+          <p>Choose your dates and submit your booking request.</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="booking-logout-button"
+        >
+          Sign Out
+        </button>
+      </div>
+
 
       {message && <p className="auth-success">{message}</p>}
       {error && <p className="auth-error">{error}</p>}
