@@ -1,155 +1,250 @@
 
 "use client";
 
-
-import { supabase } from "@/lib/supabaseClient";
-import { useSearchParams } from "next/navigation";
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-
+import { supabase } from "../../lib/supabase";
 
 export default function BookingsPage() {
-    const searchParams = useSearchParams();
-    const carId = searchParams.get("carId");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const carId = searchParams.get("carId");
 
-    const [cars, setCars] = useState([]);
-    useEffect(() => {
-        fetch("/cars.json")
-            .then((response) => response.json())
-            .then((data) => setCars(data))
-            .catch((error) => console.error("Error loading cars:", error));
-    }, []);
-    const selectedCar = cars.find((car) => car.id === Number(carId));
+  const [cars, setCars] = useState([]);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [customerName, setCustomerName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
-    const [startDate, setStartDate] = useState("");
-    const [endDate, setEndDate] = useState("");
-    const [customerName, setCustomerName] = useState("");
+  useEffect(() => {
+    let active = true;
 
+    async function checkUser() {
+      const { data, error } = await supabase.auth.getUser();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+      if (!active) return;
 
-        if (!carId || !Number.isInteger(Number(carId)) || Number(carId) <= 0) {
-            alert("Please select a valid car.");
-            return;
+      if (error || !data.user) {
+        const requestedPath =
+          "/bookings" +
+          (carId ? `?carId=${encodeURIComponent(carId)}` : "");
+
+        router.replace(
+          `/signin?next=${encodeURIComponent(requestedPath)}`
+        );
+        return;
+      }
+
+      setUser(data.user);
+      setCustomerName(
+        data.user.user_metadata?.full_name || ""
+      );
+      setAuthLoading(false);
+    }
+
+    checkUser();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT" && active) {
+        router.replace("/signin");
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [router, carId]);
+
+  useEffect(() => {
+    async function loadCars() {
+      try {
+        const response = await fetch("/cars.json");
+
+        if (!response.ok) {
+          throw new Error("Could not load cars.");
         }
 
-        const form = e.currentTarget;
-        const customerName = form.elements.namedItem("customerName").value.trim();
+        const data = await response.json();
+        setCars(data);
+      } catch (err) {
+        setError(err.message);
+      }
+    }
 
-        if (!startDate || !endDate || startDate < new Date().toLocaleDateString("en-CA")) {
-            alert("Please select valid rental dates.");
-            return;
-        }
+    loadCars();
+  }, []);
 
-        if (endDate < startDate) {
-            alert("Return date cannot be before pick-up date.");
-            return;
-        }
+  const selectedCar = cars.find(
+    (car) => String(car.id) === String(carId)
+  );
 
-        const { error } = await supabase.from("bookings").insert({
-            customer_name: customerName,
-            car_id: Number(carId),
-            start_date: startDate,
-            end_date: endDate,
-            status: "pending",
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setMessage("");
+    setError("");
+
+    if (!user) {
+      router.replace("/signin");
+      return;
+    }
+
+    if (!selectedCar) {
+      setError("Please select a car before booking.");
+      return;
+    }
+
+    if (!startDate || !endDate) {
+      setError("Please select your start and end dates.");
+      return;
+    }
+
+    if (endDate < startDate) {
+      setError("The end date cannot be before the start date.");
+      return;
+    }
+
+    const numericCarId = Number(selectedCar.id);
+
+    if (!Number.isInteger(numericCarId)) {
+      setError(
+        "This car's ID must be an integer to match your bookings table."
+      );
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // Verify the current authenticated user before saving.
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError || !authData.user) {
+        router.replace(
+          `/signin?next=${encodeURIComponent(
+            `/bookings?carId=${encodeURIComponent(carId)}`
+          )}`
+        );
+        return;
+      }
+
+      const { error: insertError } = await supabase
+        .from("bookings")
+        .insert({
+          user_id: authData.user.id,
+          customer_name: customerName.trim(),
+          car_id: numericCarId,
+          start_date: startDate,
+          end_date: endDate,
+          status: "pending",
         });
 
-        if (error) {
-            console.error("Booking error:", error);
-            alert("Booking failed: " + error.message);
-            return;
-        }
+      if (insertError) throw insertError;
 
-        alert("Booking request saved successfully!");
+      setMessage(
+        "Your booking request has been submitted successfully!"
+      );
+      setStartDate("");
+      setEndDate("");
+    } catch (err) {
+      setError(
+        err.message || "Your booking could not be saved."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
 
-        form.reset();
-        setCustomerName("");
-        setStartDate("");
-        setEndDate("");
-    };
-
-
-
+  if (authLoading) {
     return (
-        <main className="booking-page">
-            <h1>Book Your Car</h1>
-            <p>Complete the details below to request your booking.</p>
-
-            <form className="booking-form" onSubmit={handleSubmit}>
-                <label htmlFor="customerName">Your Name</label>
-                <input
-                    id="customerName"
-                    name="customerName"
-                    type="text"
-                    placeholder="Enter your full name"
-                    required
-                />
-
-                <label htmlFor="startDate">Pick-up Date</label>
-
-                <input
-                    id="startDate"
-                    name="startDate"
-                    type="date"
-                    min={new Date().toISOString().split("T")[0]}
-                    value={startDate}
-                    onChange={(e) => {
-                        setStartDate(e.target.value);
-                        if (endDate && e.target.value > endDate) {
-                            setEndDate("");
-                        }
-                    }}
-                    required
-                />
-
-
-                <label htmlFor="endDate">Return Date</label>
-
-                <input
-                    id="endDate"
-                    name="endDate"
-                    type="date"
-                    min={startDate || new Date().toISOString().split("T")[0]}
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                    required
-                />
-
-
-
-                {selectedCar ? (
-                    <div className="selected-car">
-                        <Image
-                            src={selectedCar.image}
-                            alt={selectedCar.name}
-                            width={400}
-                            height={250}
-                            className="selected-car-image"
-                        />
-                        <h2>{selectedCar.name}</h2>
-                        <p>Category: {selectedCar.category}</p>
-                        <p>Price: {selectedCar.price}</p>
-                    </div>
-                ) : (
-
-                    <div className="no-selected-car">
-                        <p>
-                            {carId
-                                ? "Loading selected car..."
-                                : "Please select a car first."}
-                        </p>
-
-                        <Link href="/cars" className="select-car-button">
-                            Select a Car
-                        </Link>
-                    </div>
-
-                )}
-
-                <button type="submit">Request Booking</button>
-            </form>
-        </main>
+      <main className="booking-page">
+        <p>Checking your sign-in...</p>
+      </main>
     );
+  }
+
+  return (
+    <main className="booking-page">
+      <h1>Book Your Car</h1>
+      <p>Choose your dates and submit your booking request.</p>
+
+      {message && <p className="auth-success">{message}</p>}
+      {error && <p className="auth-error">{error}</p>}
+
+      {selectedCar ? (
+        <section className="selected-car">
+          {selectedCar.image && (
+            <img
+              src={selectedCar.image}
+              alt={selectedCar.name}
+              style={{
+                width: "100%",
+                maxWidth: "420px",
+                height: "220px",
+                objectFit: "cover",
+                borderRadius: "12px",
+              }}
+            />
+          )}
+
+          <h2>{selectedCar.name}</h2>
+          <p>{selectedCar.category}</p>
+          <p>Price: {selectedCar.price}</p>
+        </section>
+      ) : (
+        <section className="no-selected-car">
+          <p>Please select a car first.</p>
+          <Link href="/cars" className="select-car-button">
+            Select a Car
+          </Link>
+        </section>
+      )}
+
+      <form className="booking-form" onSubmit={handleSubmit}>
+        <label htmlFor="customer-name">Full name</label>
+        <input
+          id="customer-name"
+          type="text"
+          value={customerName}
+          onChange={(e) => setCustomerName(e.target.value)}
+          required
+        />
+
+        <label htmlFor="start-date">Pickup date</label>
+        <input
+          id="start-date"
+          type="date"
+          value={startDate}
+          min={new Date().toLocaleDateString("en-CA")}
+          onChange={(e) => setStartDate(e.target.value)}
+          required
+        />
+
+        <label htmlFor="end-date">Return date</label>
+        <input
+          id="end-date"
+          type="date"
+          value={endDate}
+          min={startDate || new Date().toLocaleDateString("en-CA")}
+          onChange={(e) => setEndDate(e.target.value)}
+          required
+        />
+
+        <button
+          type="submit"
+          disabled={loading || !selectedCar}
+        >
+          {loading ? "Submitting..." : "Confirm Booking"}
+        </button>
+      </form>
+    </main>
+  );
 }
