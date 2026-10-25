@@ -49,7 +49,7 @@ export default function Home() {
           <div className="hero-car-card">
             <div className="hero-car-icon">✦</div>
             <div className="hero-car-art"><div className="hero-car-art">
-              <img src="/images/images1.jpg" alt="Car for your next adventure" />
+              <img src="/images/image16.jpg" alt="Car for your next adventure" />
             </div></div>
             <span className="hero-car-label">YOUR NEXT ADVENTURE</span>
             <h2>The road is yours.</h2>
@@ -70,7 +70,7 @@ export default function Home() {
           <article className="car-card">
             <div className="car-image car-image-one">
               <span>POPULAR CHOICE</span>
-              <div className="car-placeholder"><img src="./images/images2.jpg"></img></div>
+              <div className="car-placeholder"><img src="./images/image22.jpg"></img></div>
             </div>
             <div className="car-details">
               <p className="car-category">COMPACT</p>
@@ -86,7 +86,7 @@ export default function Home() {
           <article className="car-card">
             <div className="car-image car-image-two">
               <span>COMFORT PICK</span>
-              <div className="car-placeholder"><img src="./images/images3.jpg"></img></div>
+              <div className="car-placeholder"><img src="./images/images1.jpg"></img></div>
             </div>
             <div className="car-details">
               <p className="car-category">SUV</p>

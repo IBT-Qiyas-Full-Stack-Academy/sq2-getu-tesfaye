@@ -2467,30 +2467,640 @@ main > h1 + p {
     width: 100%;
   }
 }
-/* View Details button on renter dashboard */
-.dashboard-primary-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 16px;
-  padding: 11px 20px;
-  background-color: #2563eb;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
+
+/* ===== Sheggar Wheels: Booking Details ===== */
+
+.booking-details-page {
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.booking-details-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.booking-details-back-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #475569;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.dashboard-primary-link:hover {
-  background-color: #1d4ed8;
+.booking-details-back-link:hover {
+  color: #2563eb;
+}
+
+.booking-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.booking-details-header h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: -1px;
+}
+
+.booking-details-eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.booking-details-subtitle {
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.booking-details-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.booking-details-pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.booking-details-confirmed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.booking-details-cancelled,
+.booking-details-declined {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.booking-details-default-status {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.booking-details-card {
+  padding: 30px;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 35px rgb(15 23 42 / 5%);
+}
+
+.booking-details-car-section {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.booking-details-car-image,
+.booking-details-image-placeholder {
+  display: block;
+  width: 100%;
+  height: 190px;
+  border-radius: 12px;
+  background: #e2e8f0;
+}
+
+.booking-details-car-image {
+  object-fit: cover;
+}
+
+.booking-details-image-placeholder {
+  display: grid;
+  place-items: center;
+  color: #64748b;
+  text-align: center;
+}
+
+.booking-details-car-info h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.booking-details-category {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.booking-details-price {
+  margin-top: 18px;
+  color: #1d4ed8;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.booking-details-price span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.booking-details-divider {
+  height: 1px;
+  margin: 30px 0;
+  background: #e5eaf2;
+}
+
+.booking-details-section-title {
+  margin: 0 0 22px;
+  font-size: 19px;
+}
+
+.booking-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.booking-details-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.booking-details-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 19px;
+}
+
+.booking-details-label {
+  margin: 1px 0 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.booking-details-value {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.booking-details-notice {
+  margin-top: 30px;
+  padding: 16px 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.booking-details-description {
+  margin-top: 28px;
+}
+
+.booking-details-description h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.booking-details-description p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.booking-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.booking-details-primary-button,
+.booking-details-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.booking-details-primary-button {
+  background: #2563eb;
+  color: #fff;
+}
+
+.booking-details-primary-button:hover {
+  background: #1d4ed8;
   transform: translateY(-1px);
 }
 
-.dashboard-primary-link:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 3px;
+.booking-details-secondary-button {
+  border-color: #dbe2ea;
+  background: #fff;
+  color: #334155;
+}
+
+.booking-details-secondary-button:hover {
+  background: #f8fafc;
+}
+
+.booking-details-footer {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.booking-details-message {
+  width: 100%;
+  max-width: 520px;
+  margin: 70px auto;
+  padding: 36px 24px;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.booking-details-message h1,
+.booking-details-message h2 {
+  margin: 12px 0;
+  font-size: 23px;
+}
+
+.booking-details-message p {
+  margin-bottom: 24px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.booking-details-error-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.booking-details-spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto;
+  border: 3px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: booking-details-spin 0.8s linear infinite;
+}
+
+@keyframes booking-details-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .booking-details-page {
+    padding: 25px 14px 40px;
+  }
+
+  .booking-details-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-details-card {
+    padding: 19px;
+  }
+
+  .booking-details-car-section {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .booking-details-car-image,
+  .booking-details-image-placeholder {
+    height: 210px;
+  }
+
+  .booking-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .booking-details-actions {
+    flex-direction: column;
+  }
+
+  .booking-details-primary-button,
+  .booking-details-secondary-button {
+    width: 100%;
+  }
+}
+.booking-details-daily-price {
+  margin-top: 8px;
+  color: #15803d;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Sheggar Wheels — Owner car management */
+
+.owner-page {
+  width: min(1200px, calc(100% - 32px));
+  margin: 40px auto;
+  color: #172033;
+}
+
+.owner-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.owner-eyebrow {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.owner-page-header h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.owner-page-description {
+  margin: 10px 0 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.owner-summary-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.owner-summary-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.owner-summary-label {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.owner-summary-card strong {
+  font-size: 28px;
+}
+
+.owner-primary-button,
+.owner-secondary-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.owner-primary-button {
+  background: #176b4d;
+  color: #fff;
+}
+
+.owner-primary-button:hover {
+  background: #10553c;
+}
+
+.owner-secondary-button {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #172033;
+}
+
+.owner-secondary-button:hover {
+  background: #f1f5f9;
+}
+
+.owner-car-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.owner-car-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(15 23 42 / 5%);
+}
+
+.owner-car-image {
+  position: relative;
+  height: 210px;
+  background: #f1f5f9;
+}
+
+.owner-image-placeholder {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #64748b;
+}
+
+.owner-car-content {
+  padding: 18px;
+}
+
+.owner-car-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.owner-car-title-row h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.owner-car-category {
+  margin: 8px 0 18px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.owner-status {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.owner-status-available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.owner-status-unavailable {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.owner-rental-price {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.owner-rental-price span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.owner-selling-price,
+.owner-approval {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.owner-approval strong {
+  color: #172033;
+  text-transform: capitalize;
+}
+
+.owner-car-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.owner-alert,
+.owner-empty-state,
+.owner-state {
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.owner-alert-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.owner-empty-state,
+.owner-state {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.owner-empty-state h2 {
+  margin-top: 0;
+  color: #172033;
+}
+
+.owner-text-link {
+  color: #176b4d;
+  font-weight: 700;
+}
+
+@media (max-width: 950px) {
+  .owner-car-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .owner-page {
+    width: min(100% - 24px, 1200px);
+    margin: 24px auto;
+  }
+
+  .owner-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .owner-summary-card {
+    padding: 16px;
+  }
+
+  .owner-car-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-car-image {
+    height: 220px;
+  }
+
+  .owner-car-actions > a {
+    flex: 1;
+  }
 }
