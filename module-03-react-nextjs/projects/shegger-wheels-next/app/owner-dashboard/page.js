@@ -124,7 +124,7 @@ export default function OwnerDashboardPage() {
     } catch (err) {
       setError(
         err.message ||
-          "Could not update this booking. Check your owner permissions."
+        "Could not update this booking. Check your owner permissions."
       );
     } finally {
       setUpdatingId(null);
@@ -162,7 +162,7 @@ export default function OwnerDashboardPage() {
     (booking) => booking.status === "cancelled"
   ).length;
 
-  
+
 
   return (
     <main className="dashboard-page">
@@ -335,11 +335,46 @@ export default function OwnerDashboardPage() {
         </section>
       )}
 
-      <footer className="dashboard-footer">
-        <Link href="/">Home</Link>
-        <Link href="/cars">Browse Cars</Link>
-        <Link href="/my-bookings">Renter Dashboard</Link>
-      </footer>
+
+      {/* Owner dashboard navigation */}
+      <section className="owner-quick-links">
+        <a href="/owner/cars" className="owner-quick-link">
+          <span className="owner-quick-icon"></span>
+          <span>
+            <strong>My Cars</strong>
+            <small>Add, view and edit your cars</small>
+          </span>
+          <span className="owner-quick-arrow">→</span>
+        </a>
+
+        <a href="/owner/bookings" className="owner-quick-link">
+          <span className="owner-quick-icon">📅</span>
+          <span>
+            <strong>Bookings</strong>
+            <small>Manage booking requests</small>
+          </span>
+          <span className="owner-quick-arrow">→</span>
+        </a>
+
+        <a href="/owner/earnings" className="owner-quick-link">
+          <span className="owner-quick-icon">💰</span>
+          <span>
+            <strong>Earnings</strong>
+            <small>View estimated booking value</small>
+          </span>
+          <span className="owner-quick-arrow">→</span>
+        </a>
+
+        <a href="/owner/reviews" className="owner-quick-link">
+          <span className="owner-quick-icon">⭐</span>
+          <span>
+            <strong>Reviews</strong>
+            <small>Customer reviews</small>
+          </span>
+          <span className="owner-quick-arrow">→</span>
+        </a>
+      </section>
+
     </main>
   );
 }

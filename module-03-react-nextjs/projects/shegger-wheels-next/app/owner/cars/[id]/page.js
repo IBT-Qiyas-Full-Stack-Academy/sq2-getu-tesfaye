@@ -1,19 +1,21 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import { supabase } from "../../../lib/supabase";
+import { supabase } from "../../../../lib/supabase";
 
-export default function OwnerCarsPage() {
-  const [cars, setCars] = useState([]);
+export default function OwnerCarDetailsPage() {
+  const params = useParams();
+  const router = useRouter();
+  const carId = params.id;
+
+  const [car, setCar] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    async function loadCars() {
+    async function loadCar() {
       setLoading(true);
       setError("");
 
@@ -23,211 +25,145 @@ export default function OwnerCarsPage() {
           error: authError,
         } = await supabase.auth.getUser();
 
-        if (authError) throw authError;
-
-        if (!user) {
-          setError("Please sign in to access owner car management.");
-          return;
+        if (authError || !user) {
+          throw new Error("Please sign in to view this car.");
         }
 
-        if (
-          user.email?.toLowerCase() !==
-          "getutesfaye919@gmail.com"
-        ) {
-          setError("You do not have permission to manage these cars.");
-          return;
-        }
-
-        const { data: assignments, error: assignmentError } =
+        const { data: assignment, error: assignmentError } =
           await supabase
             .from("car_owners")
             .select("car_id")
-            .eq("owner_id", user.id);
+            .eq("owner_id", user.id)
+            .eq("car_id", carId)
+            .maybeSingle();
 
         if (assignmentError) throw assignmentError;
 
-        const carIds = (assignments || []).map(
-          (assignment) => assignment.car_id
-        );
-
-        if (carIds.length === 0) {
-          setCars([]);
-          setMessage(
-            "No cars are assigned to this account yet."
-          );
-          return;
+        if (!assignment) {
+          throw new Error("You do not have access to this car.");
         }
 
-        const { data: carData, error: carsError } =
-          await supabase
-            .from("cars")
-            .select(
-              "id, name, price, daily_price, category, description, image, is_available, approval_status"
-            )
-            .in("id", carIds)
-            .order("id", { ascending: true });
+        const { data, error: carError } = await supabase
+          .from("cars")
+          .select("*")
+          .eq("id", carId)
+          .single();
 
-        if (carsError) throw carsError;
+        if (carError) throw carError;
 
-        setCars(carData || []);
-
-        if (!carData?.length) {
-          setMessage("No cars were found for your account.");
-        }
+        setCar(data);
       } catch (err) {
-        console.error("Failed to load owner cars:", err);
-        setError(
-          err.message ||
-            "Could not load cars. Please try again."
-        );
+        setError(err.message || "Unable to load car.");
       } finally {
         setLoading(false);
       }
     }
 
-    loadCars();
-  }, []);
+    if (carId) loadCar();
+  }, [carId]);
+
+  async function toggleAvailability() {
+    if (!car) return;
+
+    setError("");
+
+    const { data, error: updateError } = await supabase
+      .from("cars")
+      .update({ is_available: !car.is_available })
+      .eq("id", car.id)
+      .select("*")
+      .single();
+
+    if (updateError) {
+      setError(updateError.message);
+      return;
+    }
+
+    setCar(data);
+  }
+
+  if (loading) {
+    return <main className="owner-form-page">Loading car...</main>;
+  }
+
+  if (error && !car) {
+    return (
+      <main className="owner-form-page">
+        <p className="owner-error">{error}</p>
+        <button onClick={() => router.push("/owner/cars")}>
+          Back to My Cars
+        </button>
+      </main>
+    );
+  }
+
+  if (!car) return null;
 
   return (
-    <main className="owner-page">
-      <div className="owner-page-header">
-        <div>
-          <p className="owner-eyebrow">OWNER WORKSPACE</p>
-          <h1>My Cars</h1>
-          <p className="owner-page-description">
-            View your vehicles and manage their rental information.
-          </p>
-        </div>
+    <main className="owner-form-page">
+      <div className="owner-form-card">
+        <h1>{car.name}</h1>
 
-        <Link className="owner-primary-button" href="/owner/cars/new">
-          + Add a car
-        </Link>
-      </div>
+        {car.image && (
+          <img
+            src={car.image}
+            alt={car.name}
+            className="owner-car-image"
+          />
+        )}
 
-      <div className="owner-summary-card">
-        <div>
-          <span className="owner-summary-label">
-            Assigned vehicles
-          </span>
-          <strong>{loading ? "…" : cars.length}</strong>
-        </div>
-        <div>
-          <span className="owner-summary-label">
-            Available vehicles
-          </span>
-          <strong>
-            {loading
-              ? "…"
-              : cars.filter((car) => car.is_available).length}
-          </strong>
-        </div>
-      </div>
-
-      {loading && (
-        <p className="owner-state" role="status">
-          Loading your cars…
+        <p>
+          <strong>Category:</strong> {car.category || "Other"}
         </p>
-      )}
 
-      {!loading && error && (
-        <div className="owner-alert owner-alert-error" role="alert">
-          <p>{error}</p>
-          {!error.toLowerCase().includes("permission") &&
-            !error.toLowerCase().includes("sign in") && (
-              <button
-                className="owner-secondary-button"
-                onClick={() => window.location.reload()}
-              >
-                Try again
-              </button>
-            )}
-          {error.toLowerCase().includes("sign in") && (
-            <Link href="/signin" className="owner-text-link">
-              Go to sign in
-            </Link>
-          )}
+        <p>
+          <strong>Selling Price:</strong> {car.price}
+        </p>
+
+        <p>
+          <strong>Daily Rental Price:</strong>{" "}
+          {Number(car.daily_price).toLocaleString()} ETB/day
+        </p>
+
+        <p>
+          <strong>Description:</strong>{" "}
+          {car.description || "No description provided."}
+        </p>
+
+        <p>
+          <strong>Availability:</strong>{" "}
+          {car.is_available ? "Available" : "Unavailable"}
+        </p>
+
+        <p>
+          <strong>Approval Status:</strong>{" "}
+          {car.approval_status || "Pending"}
+        </p>
+
+        {error && <p className="owner-error">{error}</p>}
+
+        <div className="owner-actions">
+          <Link
+            href={`/owner/cars/${car.id}/edit`}
+            className="owner-link-button"
+          >
+            Edit Car
+          </Link>
+
+          <button onClick={toggleAvailability}>
+            {car.is_available
+              ? "Mark Unavailable"
+              : "Mark Available"}
+          </button>
+
+          <button
+            className="owner-secondary-button"
+            onClick={() => router.push("/owner/cars")}
+          >
+            Back to My Cars
+          </button>
         </div>
-      )}
-
-      {!loading && !error && message && cars.length === 0 && (
-        <div className="owner-empty-state">
-          <h2>No cars to display</h2>
-          <p>{message}</p>
-        </div>
-      )}
-
-      {!loading && !error && cars.length > 0 && (
-        <div className="owner-car-grid">
-          {cars.map((car) => (
-            <article className="owner-car-card" key={car.id}>
-              <div className="owner-car-image">
-                {car.image ? (
-                  <Image
-                    src={car.image}
-                    alt={car.name}
-                    fill
-                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                ) : (
-                  <div className="owner-image-placeholder">
-                    No image available
-                  </div>
-                )}
-              </div>
-
-              <div className="owner-car-content">
-                <div className="owner-car-title-row">
-                  <h2>{car.name}</h2>
-                  <span
-                    className={`owner-status ${
-                      car.is_available
-                        ? "owner-status-available"
-                        : "owner-status-unavailable"
-                    }`}
-                  >
-                    {car.is_available ? "Available" : "Unavailable"}
-                  </span>
-                </div>
-
-                <p className="owner-car-category">{car.category}</p>
-
-                <p className="owner-rental-price">
-                  {car.daily_price == null
-                    ? "Rental price not set"
-                    : `${Number(car.daily_price).toLocaleString()} ETB`}
-                  <span> / day</span>
-                </p>
-
-                <p className="owner-selling-price">
-                  Selling price: {car.price || "Not provided"}
-                </p>
-
-                <p className="owner-approval">
-                  Listing status:{" "}
-                  <strong>{car.approval_status || "pending"}</strong>
-                </p>
-
-                <div className="owner-car-actions">
-                  <Link
-                    className="owner-secondary-button"
-                    href={`/owner/cars/${car.id}`}
-                  >
-                    View details
-                  </Link>
-
-                  <Link
-                    className="owner-primary-button"
-                    href={`/owner/cars/${car.id}/edit`}
-                  >
-                    Edit car
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+      </div>
     </main>
   );
 }

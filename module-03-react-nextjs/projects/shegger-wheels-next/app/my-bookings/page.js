@@ -249,11 +249,7 @@ export default function MyBookingsPage() {
         </section>
       )}
 
-      <footer className="dashboard-footer">
-        <Link href="/">Home</Link>
-        <Link href="/cars">Browse Cars</Link>
-        <Link href="/bookings">Book a Car</Link>
-      </footer>
+     
     </main>
   );
 }
