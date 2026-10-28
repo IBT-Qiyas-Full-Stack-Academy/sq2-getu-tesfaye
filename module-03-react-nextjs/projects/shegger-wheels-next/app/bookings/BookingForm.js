@@ -1,5 +1,6 @@
 
 "use client";
+
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -19,6 +20,14 @@ export default function BookingsPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  // Get today's date in local time.
+  const today = new Date();
+  const minDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
 
   useEffect(() => {
     let active = true;
@@ -40,7 +49,7 @@ export default function BookingsPage() {
       }
 
       setUser(data.user);
-     setCustomerName("");
+      setCustomerName("");
       setAuthLoading(false);
     }
 
@@ -49,14 +58,13 @@ export default function BookingsPage() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event) => {
-
       if (event === "SIGNED_OUT" && active) {
         const requestedPath =
           "/bookings" +
           (carId ? `?carId=${encodeURIComponent(carId)}` : "");
 
         router.replace(
-           `/signin?next=${encodeURIComponent(requestedPath)}`
+          `/signin?next=${encodeURIComponent(requestedPath)}`
         );
       }
     });
@@ -90,6 +98,34 @@ export default function BookingsPage() {
     (car) => String(car.id) === String(carId)
   );
 
+  // Read a DAILY rental price, not the car's purchase/listing price.
+  const dailyPrice = Number(
+    selectedCar?.dailyPrice ??
+    selectedCar?.daily_price ??
+    selectedCar?.rentalPrice ??
+    selectedCar?.pricePerDay ??
+    0
+  );
+
+  // Calculate the number of rental days.
+  const rentalDays =
+    startDate && endDate && endDate > startDate
+      ? Math.round(
+          (Date.parse(`${endDate}T00:00:00Z`) -
+            Date.parse(`${startDate}T00:00:00Z`)) /
+            (1000 * 60 * 60 * 24)
+        )
+      : 0;
+
+  const totalPrice =
+    rentalDays > 0 && Number.isFinite(dailyPrice) && dailyPrice > 0
+      ? rentalDays * dailyPrice
+      : 0;
+
+  const formatETB = (amount) =>
+    `${amount.toLocaleString("en-US", {
+      maximumFractionDigits: 2,
+    })} ETB`;
 
   async function handleSignOut() {
     setError("");
@@ -100,7 +136,6 @@ export default function BookingsPage() {
       setError("Could not sign out. Please try again.");
     }
   }
-
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -117,13 +152,30 @@ export default function BookingsPage() {
       return;
     }
 
-    if (!startDate || !endDate) {
-      setError("Please select your start and end dates.");
+    if (!customerName.trim()) {
+      setError("Please enter your full name.");
       return;
     }
 
-    if (endDate < startDate) {
-      setError("The end date cannot be before the start date.");
+    if (!startDate || !endDate) {
+      setError("Please select your pickup and return dates.");
+      return;
+    }
+
+    if (startDate < minDate) {
+      setError("The pickup date cannot be in the past.");
+      return;
+    }
+
+    if (endDate <= startDate) {
+      setError("The return date must be after the pickup date.");
+      return;
+    }
+
+    if (!Number.isFinite(dailyPrice) || dailyPrice <= 0) {
+      setError(
+        "This car's daily rental price is missing. Please contact the administrator."
+      );
       return;
     }
 
@@ -139,7 +191,6 @@ export default function BookingsPage() {
     setLoading(true);
 
     try {
-      // Verify the current authenticated user before saving.
       const { data: authData, error: authError } =
         await supabase.auth.getUser();
 
@@ -166,8 +217,9 @@ export default function BookingsPage() {
       if (insertError) throw insertError;
 
       setMessage(
-        "Your booking request has been submitted successfully!"
+        `Your booking request was submitted successfully! Estimated total: ${formatETB(totalPrice)}.`
       );
+
       setStartDate("");
       setEndDate("");
     } catch (err) {
@@ -189,7 +241,6 @@ export default function BookingsPage() {
 
   return (
     <main className="booking-page">
-
       <div className="booking-header">
         <div>
           <h1>Book Your Car</h1>
@@ -204,7 +255,6 @@ export default function BookingsPage() {
           Sign Out
         </button>
       </div>
-
 
       {message && <p className="auth-success">{message}</p>}
       {error && <p className="auth-error">{error}</p>}
@@ -227,7 +277,13 @@ export default function BookingsPage() {
 
           <h2>{selectedCar.name}</h2>
           <p>{selectedCar.category}</p>
-          <p>Price: {selectedCar.price}</p>
+
+          <p>
+            Daily rental price:{" "}
+            {dailyPrice > 0
+              ? formatETB(dailyPrice)
+              : "Not set"}
+          </p>
         </section>
       ) : (
         <section className="no-selected-car">
@@ -253,8 +309,14 @@ export default function BookingsPage() {
           id="start-date"
           type="date"
           value={startDate}
-          min={new Date().toLocaleDateString("en-CA")}
-          onChange={(e) => setStartDate(e.target.value)}
+          min={minDate}
+          onChange={(e) => {
+            setStartDate(e.target.value);
+
+            if (endDate && endDate <= e.target.value) {
+              setEndDate("");
+            }
+          }}
           required
         />
 
@@ -263,10 +325,42 @@ export default function BookingsPage() {
           id="end-date"
           type="date"
           value={endDate}
-          min={startDate || new Date().toLocaleDateString("en-CA")}
+          min={startDate || minDate}
           onChange={(e) => setEndDate(e.target.value)}
           required
         />
+
+        {/* Automatic rental price calculation */}
+        <section className="rental-price-summary" aria-live="polite">
+          <h3>Rental Price Summary</h3>
+
+          <div className="rental-price-row">
+            <span>Price per day</span>
+            <strong>
+              {dailyPrice > 0 ? formatETB(dailyPrice) : "Not set"}
+            </strong>
+          </div>
+
+          <div className="rental-price-row">
+            <span>Rental duration</span>
+            <strong>
+              {rentalDays > 0
+                ? `${rentalDays} ${rentalDays === 1 ? "day" : "days"}`
+                : "Choose your dates"}
+            </strong>
+          </div>
+
+          <div className="rental-total-row">
+            <span>Estimated Total</span>
+            <strong>
+              {totalPrice > 0 ? formatETB(totalPrice) : "—"}
+            </strong>
+          </div>
+
+          <p className="rental-price-note">
+            The total updates automatically when you change your dates.
+          </p>
+        </section>
 
         <button
           type="submit"

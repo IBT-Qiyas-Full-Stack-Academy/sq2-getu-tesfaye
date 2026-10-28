@@ -1,7 +1,7 @@
 
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import { Suspense } from "react";
+import Footer from "@/components/footer";
 
 export const metadata = {
     title: "shegger wheels",
@@ -14,6 +14,7 @@ export default function RootLayout({children}) {
             <body>
                 <Navbar />
                 {children}
+                <Footer />
             </body>
         </html>
     );

@@ -6582,3 +6582,215 @@ main > h1 + p {
     transition: none !important;
   }
 }
+
+/* Modern icon-only authentication links */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-icon-button {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.signin-icon {
+  color: #f4c542;
+  background: transparent;
+  border: 1px solid #f4c542;
+}
+
+.signin-icon:hover {
+  color: #171717;
+  background: #f4c542;
+  transform: translateY(-2px);
+}
+
+.signup-icon {
+  color: #171717;
+  background: #f4c542;
+  border: 1px solid #f4c542;
+}
+
+.signup-icon:hover {
+  background: #ffd966;
+  border-color: #ffd966;
+  transform: translateY(-2px);
+}
+
+.admin-icon {
+  color: #ffffff;
+  background: #28292d;
+  border: 1px solid #44454b;
+}
+
+.admin-icon:hover {
+  color: #f4c542;
+  border-color: #f4c542;
+  transform: translateY(-2px);
+}
+
+.nav-icon-button:focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .navbar-right {
+    gap: 7px;
+  }
+
+  .nav-icon-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .nav-icon-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.rental-price-summary {
+  margin: 24px 0;
+  padding: 22px;
+  background: #f8f9fb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  color: #171717;
+}
+
+.rental-price-summary h3 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.rental-price-row,
+.rental-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rental-price-row span {
+  color: #626773;
+}
+
+.rental-total-row {
+  margin: 18px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #dfe2e7;
+  font-size: 17px;
+}
+
+.rental-total-row strong {
+  color: #16803d;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.rental-price-note {
+  margin: 14px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .rental-price-summary {
+    padding: 16px;
+  }
+
+  .rental-total-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  background: #171717;
+  color: #ffffff;
+  padding: 40px 6% 0;
+  box-sizing: border-box;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+
+.footer-brand h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.footer-brand span {
+  color: #f4c542;
+}
+
+.footer-content h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+.footer-brand p,
+.footer-contact p {
+  color: #c4c4c4;
+  line-height: 1.7;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #c4c4c4;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #f4c542;
+}
+
+.footer-bottom {
+  border-top: 1px solid #3a3a3a;
+  padding: 18px 0;
+  text-align: center;
+  color: #c4c4c4;
+  font-size: 13px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

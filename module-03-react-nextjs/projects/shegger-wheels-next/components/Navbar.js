@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { LogIn, UserPlus, ShieldCheck } from "lucide-react";
 
 export default function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -31,14 +32,31 @@ export default function Navbar() {
         </div>
 
         <div className="navbar-right">
-          <Link href="/signin">Sign In</Link>
-
-          <Link href="/signup" className="signup-button">
-            Sign Up
+          <Link
+            href="/signin"
+            className="nav-icon-button signin-icon"
+            aria-label="Sign In"
+            title="Sign In"
+          >
+            <LogIn size={20} strokeWidth={2} />
           </Link>
 
-          <Link href="/admin/login" className="admin-login-link">
-            Admin Login
+          <Link
+            href="/signup"
+            className="nav-icon-button signup-icon"
+            aria-label="Sign Up"
+            title="Sign Up"
+          >
+            <UserPlus size={20} strokeWidth={2} />
+          </Link>
+
+          <Link
+            href="/admin/login"
+            className="nav-icon-button admin-icon"
+            aria-label="Admin Login"
+            title="Admin Login"
+          >
+            <ShieldCheck size={20} strokeWidth={2} />
           </Link>
         </div>
       </nav>
