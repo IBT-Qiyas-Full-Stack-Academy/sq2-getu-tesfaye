@@ -19,13 +19,13 @@ export default function Footer() {
 
         <div className="footer-contact">
           <h3>Contact</h3>
-          <p>Addis Ababa, Ethiopia</p>
+          <p>getutesfaye919@gmail.com, Addis Ababa, Ethiopia.</p>
           <p>Sheggar Wheels Car Rental</p>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Sheggar Wheels. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Getu T. All rights reserved.</p>
       </div>
     </footer>
   );

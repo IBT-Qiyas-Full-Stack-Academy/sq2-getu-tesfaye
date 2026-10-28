@@ -87,7 +87,9 @@ export default function CarsPage() {
                                 alt={car.name}
                                 width={400}
                                 height={250}
+                                loading="eager"
                                 className="car-page-image"></Image>
+                                
                         </Link>
 
                         <div className="car-details">

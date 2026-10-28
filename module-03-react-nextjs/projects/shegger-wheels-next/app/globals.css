@@ -6794,3 +6794,17 @@ main > h1 + p {
     gap: 22px;
   }
 }
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body > footer.site-footer {
+  flex-shrink: 0;
+}

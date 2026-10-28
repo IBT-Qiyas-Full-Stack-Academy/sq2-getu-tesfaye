@@ -49,7 +49,7 @@ export default function Home() {
           <div className="hero-car-card">
             <div className="hero-car-icon">✦</div>
             <div className="hero-car-art"><div className="hero-car-art">
-              <img src="/images/image16.jpg" alt="Car for your next adventure" />
+              <img src="/images/image23.jpg" alt="Car for your next adventure" />
             </div></div>
             <span className="hero-car-label">YOUR NEXT ADVENTURE</span>
             <h2>The road is yours.</h2>

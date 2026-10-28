@@ -7,7 +7,7 @@
     "dailyPrice": 2500,
     "category": "Compact",
     "description": "A practical car for everyday trips.",
-    "image": "/images/images5.jpg"
+    "image": "/images/image23.jpg"
   },
   {
     "id": 2,
@@ -25,7 +25,7 @@
     "dailyPrice": 2800,
     "category": "Premium",
     "description": "A refined choice for special occasions.",
-    "image": "/images/image22.jpg"
+    "image": "/images/image16.jpg"
   },
   {
     "id": 4,
@@ -134,14 +134,6 @@
     "category": "Premium",
     "description": "A refined ride for special occasions.",
     "image": "/images/images16.jpg"
-  },
-  {
-    "id": 16,
-    "name": "Signature",
-    "price": "7.5M",
-    "dailyPrice": 3000,
-    "category": "Premium",
-    "description": "A refined ride for special occasions.",
-    "image": "/images/images16.jpg"
   }
+
 ]

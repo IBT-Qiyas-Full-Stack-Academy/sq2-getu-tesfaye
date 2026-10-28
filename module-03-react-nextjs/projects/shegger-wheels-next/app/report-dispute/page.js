@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 
-export default function ReportDisputePage() {
+ function ReportDisputeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -175,5 +175,22 @@ export default function ReportDisputePage() {
         </Link>
       </form>
     </main>
+  );
+}
+
+
+export default function ReportDisputePage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="dashboard-page">
+          <p className="dashboard-loading">
+            Loading report form...
+          </p>
+        </main>
+      }
+    >
+      <ReportDisputeContent />
+    </Suspense>
   );
 }
