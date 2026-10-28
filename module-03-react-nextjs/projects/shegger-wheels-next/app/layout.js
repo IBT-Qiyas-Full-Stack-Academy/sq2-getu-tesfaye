@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { Suspense } from "react";
 
 export const metadata = {
     title: "shegger wheels",

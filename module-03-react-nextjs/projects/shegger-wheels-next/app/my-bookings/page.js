@@ -212,12 +212,21 @@ export default function MyBookingsPage() {
                       </span>
                       <h3>{car?.name || `Car #${booking.car_id}`}</h3>
                       <p>{car?.category || "Rental car"}</p>
-                      <Link
-                        href={`/bookings/${booking.id}`}
-                        className="dashboard-primary-link"
-                      >
-                        View Details
-                      </Link>
+                      <div className="dashboard-booking-actions">
+                        <Link
+                          href={`/bookings/${booking.id}`}
+                          className="dashboard-primary-link"
+                        >
+                          View Details
+                        </Link>
+
+                        <Link
+                          href={`/report-dispute?bookingId=${booking.id}`}
+                          className="dashboard-outline-button"
+                        >
+                          Report a Problem
+                        </Link>
+                      </div>
                     </div>
 
                     <span
@@ -249,7 +258,7 @@ export default function MyBookingsPage() {
         </section>
       )}
 
-     
+
     </main>
   );
 }

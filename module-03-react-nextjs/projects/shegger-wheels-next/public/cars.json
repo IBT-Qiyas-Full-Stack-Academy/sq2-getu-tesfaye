@@ -134,5 +134,14 @@
     "category": "Premium",
     "description": "A refined ride for special occasions.",
     "image": "/images/images16.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Signature",
+    "price": "7.5M",
+    "dailyPrice": 3000,
+    "category": "Premium",
+    "description": "A refined ride for special occasions.",
+    "image": "/images/images16.jpg"
   }
 ]
