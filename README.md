@@ -1,3 +1,4 @@
+
 # Student Repository
 
 Welcome to your personal repository for IBT Qiyas Academy.
@@ -16,7 +17,35 @@ This repository is used to store all of your assignments, exercises, mini projec
 - module-08-software-architecture
 - module-09-market-ready-sprint
 
-## Student Responsibilities
+## Current Project: Day 55 - Dishes API
+
+A NestJS REST API for managing restaurant dishes.
+
+### Features
+
+- Get all dishes
+- Get a dish by ID
+- Filter dishes by restaurant ID
+- Create a new dish
+- Validate request data
+
+### Project Setup
+
+```bash
+npm install
+```
+
+### Run the Project
+
+```bash
+npm run start:dev
+```
+
+The API runs at:
+
+http://localhost:3000
+
+### Student Responsibilities
 
 - Complete assignments on time.
 - Commit your work frequently.
