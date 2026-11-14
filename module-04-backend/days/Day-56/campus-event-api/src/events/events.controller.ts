@@ -1,0 +1,75 @@
+import { Controller, Get, Post, Param, Query, Body } from '@nestjs/common';
+
+import { EventsService } from './events.service';
+import { Event } from '../types/event.type';
+
+@Controller('events')
+export class EventsController {
+  constructor(private readonly eventsService: EventsService) {}
+
+  @Get('upcoming')
+  findUpcoming() {
+    return this.eventsService.findUpcoming();
+  }
+
+  @Get('categories')
+  findCategories() {
+    return this.eventsService.findCategories();
+  }
+
+  @Get('published')
+  findPublished() {
+    return this.eventsService.findPublished();
+  }
+
+  @Get('unpublished')
+  findUnpublished() {
+    return this.eventsService.findUnpublished();
+  }
+
+  @Get('category/:category')
+  findByCategory(@Param('category') category: string) {
+    return this.eventsService.findByCategory(category);
+  }
+
+  @Get('search')
+  search(@Query('keyword') keyword: string) {
+    return this.eventsService.search(keyword);
+  }
+
+  @Get(':eventId/sessions/:sessionId')
+  findOneSession(
+    @Param('eventId') eventId: string,
+    @Param('sessionId') sessionId: string,
+  ) {
+    return this.eventsService.findOneSession(eventId, sessionId);
+  }
+
+  @Get(':eventId/sessions')
+  findSessions(@Param('eventId') eventId: string) {
+    return this.eventsService.findSessions(eventId);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.eventsService.findOne(id);
+  }
+
+  @Get()
+  findAll() {
+    return this.eventsService.findAll();
+  }
+
+  @Post()
+  create(@Body() event: Event) {
+    return this.eventsService.create(event);
+  }
+
+  @Get('pagination')
+  findPaginated(
+    @Query('page') page: string = '1',
+    @Query('limit') limit: string = '5',
+  ) {
+    return this.eventsService.findPaginated(Number(page), Number(limit));
+  }
+}

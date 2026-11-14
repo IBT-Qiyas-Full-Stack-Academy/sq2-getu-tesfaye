@@ -1,153 +1,178 @@
-
-import { Injectable, NotFoundException } from "@nestjs/common";
-import { Event } from "../types/event.type";
-import { Session } from "../types/session.type";
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { Event } from '../types/event.type';
+import { Session } from '../types/session.type';
 
 @Injectable()
 export class EventsService {
-
-    private readonly events: Event[] = [
+  private readonly events: Event[] = [
     {
-        id: "1",
-        title: "Cloud Computing",
-        description: "Introduction to cloud computing",
-        eventDate: "2027-01-15",
-        location: "Main Campus",
-        isPublished: true,
-        category: "Technology"
+      id: '1',
+      title: 'Cloud Computing',
+      description: 'Introduction to cloud computing',
+      eventDate: '2027-01-15',
+      location: 'Main Campus',
+      isPublished: true,
+      category: 'Technology',
     },
     {
-        id: "2",
-        title: "React Workshop",
-        description: "Learn React development",
-        eventDate: "2027-02-10",
-        location: "Computer Lab",
-        isPublished: true,
-        category: "Technology"
+      id: '2',
+      title: 'React Workshop',
+      description: 'Learn React development',
+      eventDate: '2027-02-10',
+      location: 'Computer Lab',
+      isPublished: true,
+      category: 'Technology',
     },
     {
-        id: "3",
-        title: "cyber",
-        description: "cyber development",
-        eventDate: "2027-02-10",
-        location: "Computer Lab",
-        isPublished: true,
-        category: "Technology"
+      id: '3',
+      title: 'cyber',
+      description: 'cyber development',
+      eventDate: '2027-02-10',
+      location: 'Computer Lab',
+      isPublished: true,
+      category: 'Technology',
     },
     {
-        id: "4",
-        title: "Great-run",
-        description: "olympic great run",
-        eventDate: "2027-02-10",
-        location: "Computer Lab",
-        isPublished: true,
-        category: "sport"
+      id: '4',
+      title: 'Great-run',
+      description: 'olympic great run',
+      eventDate: '2027-02-10',
+      location: 'Computer Lab',
+      isPublished: true,
+      category: 'sport',
     },
     {
-        id: "5",
-        title: "Data analysis specialist",
-        description: "Introduction to Data analysis",
-        eventDate: "2027-02-10",
-        location: "main cumpus",
-        isPublished: false,
-        category: "Technology"
-    }
-];
+      id: '5',
+      title: 'Data analysis specialist',
+      description: 'Introduction to Data analysis',
+      eventDate: '2027-02-10',
+      location: 'main cumpus',
+      isPublished: false,
+      category: 'Technology',
+    },
+  ];
 
-private readonly sessions: Session[] = [
+  private readonly sessions: Session[] = [
     {
-        id: "1",
-        eventId: "1",
-        title: "Introduction to Cloud",
-        startsAt: "2027-01-15T09:00:00",
-        endsAt: "2027-04-20T06:00:00",
-        room: "Room 101"
+      id: '1',
+      eventId: '1',
+      title: 'Introduction to Cloud',
+      startsAt: '2027-05-15T09:00:00',
+      endsAt: '2027-05-15T06:00:00',
+      room: 'Room 101',
     },
     {
-        id: "2",
-        eventId: "1",
-        title: "Cloud Security",
-        startsAt: "2027-01-18T16:00:00",
-        endsAt: "2027-06-21T05:00:00",
-        room: "Room 102"
+      id: '2',
+      eventId: '1',
+      title: 'Cloud Security',
+      startsAt: '2027-04-18T16:00:00',
+      endsAt: '2027-04-18T05:00:00',
+      room: 'Room 102',
     },
     {
-        id: "3",
-        eventId: "1",
-        title: "Cloud Security",
-        startsAt: "2027-01-15T14:00:00",
-        endsAt: "2027-07-22T06:00:00",
-        room: "Room 103"
-
+      id: '3',
+      eventId: '1',
+      title: 'Cloud Security',
+      startsAt: '2027-03-15T14:00:00',
+      endsAt: '2027-03-15T06:00:00',
+      room: 'Room 103',
     },
     {
-        id: "4",
-        eventId: "1",
-        title: "Cloud Security",
-        startsAt: "2027-01-16T04:00:00",
-        endsAt: "2027-08-23T07:00:00",
-        room: "Room 104"
+      id: '4',
+      eventId: '1',
+      title: 'Cloud Security',
+      startsAt: '2027-01-16T04:00:00',
+      endsAt: '2027-01-16T07:00:00',
+      room: 'Room 104',
     },
     {
-        id: "5",
-        eventId: "1",
-        title: "Cloud Security",
-        startsAt: "2027-01-15T09:00:00",
-        endsAt: "2027-09-24T06:00:00",
-        room: "Room 104"
-    }
-];
-    private readonly eventCategories = [
-        "Technology",
-        "Sport"
-    ];
+      id: '5',
+      eventId: '1',
+      title: 'Cloud Security',
+      startsAt: '2027-02-15T09:00:00',
+      endsAt: '2027-02-15T06:00:00',
+      room: 'Room 104',
+    },
+  ];
+  private readonly eventCategories = ['Technology', 'Sport'];
 
-    findAll() {
-        return this.events;
+  findAll() {
+    return this.events;
+  }
+  findUpcoming() {
+    return this.events.filter(
+      (event) => new Date(event.eventDate).getTime() > Date.now(),
+    );
+  }
+  findOne(id: string) {
+    const event = this.events.find((event) => event.id === id);
+    if (!event) {
+      throw new NotFoundException('Event not found');
     }
-    findUpcoming() {
-        return this.events.filter(event => new Date (event.eventDate).getTime() > Date.now())
-    }
-    findOne(id: string) {
-        const event = this.events.find(event => event.id === id);
-        if (!event) {
-            throw new NotFoundException("Event not found");
-        }
-        return event;
-    }
-    findSessions(eventId: string ) {
-        return this.sessions.filter(session => session.eventId === eventId);
-    }
-    findOneSession( eventId: string, sessionId: string) {
-        const session =  this.sessions.find(session => session.eventId === eventId && session.id === sessionId);
+    return event;
+  }
+  findSessions(eventId: string) {
+    return this.sessions.filter((session) => session.eventId === eventId);
+  }
+  findOneSession(eventId: string, sessionId: string) {
+    const session = this.sessions.find(
+      (session) => session.eventId === eventId && session.id === sessionId,
+    );
 
-        if (!session) {
-            throw new NotFoundException("session not found");
-        }
-        return session;
+    if (!session) {
+      throw new NotFoundException('session not found');
+    }
+    return session;
+  }
+  create(event: Event) {
+    this.events.push(event);
+    return event;
+  }
 
-    }
-    create(event: Event) {
-        this.events.push(event);
-        return event;
-    }
+  findCategories() {
+    return this.eventCategories;
+  }
+  findByCategory(category: string) {
+    return this.events.filter(
+      (event) => event.category.toLowerCase() === category.toLowerCase(),
+    );
+  }
+  search(keyword: string) {
+    return this.events.filter((event) =>
+      event.title.toLowerCase().includes(keyword.toLowerCase()),
+    );
+  }
+  sortByDate() {
+    return [...this.events].sort(
+      (a, b) =>
+        new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime(),
+    );
+  }
+  sortByDateDescending() {
+    return [...this.events].sort(
+      (a, b) =>
+        new Date(b.eventDate).getTime() - new Date(a.eventDate).getTime(),
+    );
+  }
 
+  findPublished() {
+    return this.events.filter((event) => event.isPublished === true);
+  }
+  findUnpublished() {
+    return this.events.filter((event) => event.isPublished === false);
+  }
 
-    findCategories() {
-        return this.eventCategories;
-    }
-    findByCategories(category: string) {
-        return this.events.filter(event => event.category.toLowerCase === category.toLowerCase);
-    }
-    search(keyword: string) {
-        return this.events.filter(event => event.title.toLowerCase.includes(keyword.toLowerCase));
-    }
-    sortByDate() {
-        return [...this.events].sort((a, b) => 
-        new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime()); 
-    }
+  findPaginated(page: number, limit: number) {
+    const startIndex = (page - 1) * limit;
 
-    findPublished(isPublished: true) {
-        return this.events.filter(event => event.isPublished === true);
-    }
-};
+    const data = this.events.slice(startIndex, startIndex + limit);
+
+    return {
+      data,
+      total: this.events.length,
+      page,
+      limit,
+      totalPages: Math.ceil(this.events.length / limit),
+    };
+  }
+}
