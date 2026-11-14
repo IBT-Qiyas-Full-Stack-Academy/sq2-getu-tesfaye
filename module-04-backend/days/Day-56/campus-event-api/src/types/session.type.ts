@@ -1,5 +1,5 @@
 
-export interface session {
+export interface Session {
     id: string;
     eventId: string;
     title: string;
@@ -7,5 +7,5 @@ export interface session {
     endsAt: string;
     room: string;
 
-}
-export type EventStatus = "upcoming" | "ongoing" | "completed";
+};
+
