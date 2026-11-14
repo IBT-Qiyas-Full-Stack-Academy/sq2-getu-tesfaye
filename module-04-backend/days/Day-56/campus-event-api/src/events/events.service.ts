@@ -1,5 +1,5 @@
 
-import { Injectable } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { Event } from "../types/event.type";
 import { Session } from "../types/session.type";
 
@@ -27,8 +27,8 @@ export class EventsService {
     },
     {
         id: "3",
-        title: "React Workshop",
-        description: "Learn React development",
+        title: "cyber",
+        description: "cyber development",
         eventDate: "2027-02-10",
         location: "Computer Lab",
         isPublished: true,
@@ -36,20 +36,20 @@ export class EventsService {
     },
     {
         id: "4",
-        title: "React Workshop",
-        description: "Learn React development",
+        title: "Great-run",
+        description: "olympic great run",
         eventDate: "2027-02-10",
         location: "Computer Lab",
         isPublished: true,
-        category: "Technology"
+        category: "sport"
     },
     {
         id: "5",
-        title: "React Workshop",
-        description: "Learn React development",
+        title: "Data analysis specialist",
+        description: "Introduction to Data analysis",
         eventDate: "2027-02-10",
-        location: "Computer Lab",
-        isPublished: true,
+        location: "main cumpus",
+        isPublished: false,
         category: "Technology"
     }
 ];
@@ -60,41 +60,41 @@ private readonly sessions: Session[] = [
         eventId: "1",
         title: "Introduction to Cloud",
         startsAt: "2027-01-15T09:00:00",
-        endsAt: "2027-01-15T10:00:00",
+        endsAt: "2027-04-20T06:00:00",
         room: "Room 101"
     },
     {
         id: "2",
         eventId: "1",
         title: "Cloud Security",
-        startsAt: "2027-01-15T10:00:00",
-        endsAt: "2027-01-15T11:00:00",
+        startsAt: "2027-01-18T16:00:00",
+        endsAt: "2027-06-21T05:00:00",
         room: "Room 102"
     },
     {
         id: "3",
         eventId: "1",
         title: "Cloud Security",
-        startsAt: "2027-01-15T10:00:00",
-        endsAt: "2027-01-15T11:00:00",
-        room: "Room 102"
+        startsAt: "2027-01-15T14:00:00",
+        endsAt: "2027-07-22T06:00:00",
+        room: "Room 103"
 
     },
     {
         id: "4",
         eventId: "1",
         title: "Cloud Security",
-        startsAt: "2027-01-15T10:00:00",
-        endsAt: "2027-01-15T11:00:00",
-        room: "Room 102"
+        startsAt: "2027-01-16T04:00:00",
+        endsAt: "2027-08-23T07:00:00",
+        room: "Room 104"
     },
     {
         id: "5",
         eventId: "1",
         title: "Cloud Security",
-        startsAt: "2027-01-15T10:00:00",
-        endsAt: "2027-01-15T11:00:00",
-        room: "Room 102"
+        startsAt: "2027-01-15T09:00:00",
+        endsAt: "2027-09-24T06:00:00",
+        room: "Room 104"
     }
 ];
     private readonly eventCategories = [
@@ -109,13 +109,45 @@ private readonly sessions: Session[] = [
         return this.events.filter(event => new Date (event.eventDate).getTime() > Date.now())
     }
     findOne(id: string) {
-        return this.events.find(event => event.id === id);
+        const event = this.events.find(event => event.id === id);
+        if (!event) {
+            throw new NotFoundException("Event not found");
+        }
+        return event;
     }
-    findSession(eventId: string ) {
+    findSessions(eventId: string ) {
         return this.sessions.filter(session => session.eventId === eventId);
     }
     findOneSession( eventId: string, sessionId: string) {
-        return this.sessions.find(session => session.eventId === eventId && session.id === sessionId)
+        const session =  this.sessions.find(session => session.eventId === eventId && session.id === sessionId);
 
+        if (!session) {
+            throw new NotFoundException("session not found");
+        }
+        return session;
+
+    }
+    create(event: Event) {
+        this.events.push(event);
+        return event;
+    }
+
+
+    findCategories() {
+        return this.eventCategories;
+    }
+    findByCategories(category: string) {
+        return this.events.filter(event => event.category.toLowerCase === category.toLowerCase);
+    }
+    search(keyword: string) {
+        return this.events.filter(event => event.title.toLowerCase.includes(keyword.toLowerCase));
+    }
+    sortByDate() {
+        return [...this.events].sort((a, b) => 
+        new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime()); 
+    }
+
+    findPublished(isPublished: true) {
+        return this.events.filter(event => event.isPublished === true);
     }
 };
