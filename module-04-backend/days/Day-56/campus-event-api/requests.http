@@ -1,7 +1,7 @@
 
 
 ### Get all events
-GET http://localhost:3000/events
+GET http://localhost:3000/api/events
 
 ### Get upcoming events
 GET http://localhost:3000/events/upcoming

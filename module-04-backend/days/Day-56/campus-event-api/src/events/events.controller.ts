@@ -54,6 +54,14 @@ export class EventsController {
   findOne(@Param('id') id: string) {
     return this.eventsService.findOne(id);
   }
+  @Get("sort/ascending")
+  sortByDate() {
+    return this.eventsService.sortByDate();
+  }
+  @Get("sort/descending")
+  sortByDateDecending() {
+    return this.eventsService.sortByDateDescending();
+  }
 
   @Get()
   findAll() {
