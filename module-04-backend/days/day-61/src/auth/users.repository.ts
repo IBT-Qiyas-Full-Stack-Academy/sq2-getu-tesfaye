@@ -1,12 +1,10 @@
 
 import {User} from "./user";
 
-export interface UserRepository {
+export interface UsersRepository {
     findByEmail(email: string): Promise<User | null>;
     findById(id: number): Promise<User | null>;
-    Create(user: User): Promise<User>;
+    create(user: User): Promise<User>;
 
-    updateRefreshHash(
-        id: number,
-        refreshHash: string | null, ): Promise<void>;
+    updateRefreshHash(id: number, refreshHash: string | null, ): Promise<void>;
 }
