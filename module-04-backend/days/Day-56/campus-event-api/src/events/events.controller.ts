@@ -1,7 +1,9 @@
-import { Controller, Get, Post, Param, Query, Body } from '@nestjs/common';
+import { Controller, Get, Post, Param, Query, Body, UseGuards } from '@nestjs/common';
 
 import { EventsService } from './events.service';
 import { Event } from '../types/event.type';
+import { AuthGuard } from '../common/guards/auth.guard';
+
 
 @Controller('events')
 export class EventsController {
@@ -67,7 +69,7 @@ export class EventsController {
   findAll() {
     return this.eventsService.findAll();
   }
-
+@UseGuards(AuthGuard)
   @Post()
   create(@Body() event: Event) {
     return this.eventsService.create(event);
@@ -80,4 +82,5 @@ export class EventsController {
   ) {
     return this.eventsService.findPaginated(Number(page), Number(limit));
   }
+  
 }
