@@ -6,3 +6,15 @@ export const metadata: Metadata = {
   title: "campus events",
   description: "discover and manage campus events",
 };
+
+export default function RootLayout({children,}: Readonly<{children: React.ReactNode;}>) {
+
+  return (
+    <html lang="en">
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}
+
