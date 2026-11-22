@@ -1,10 +1,11 @@
-import { Controller, Get, Post, Param, Query, Body, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Param, Query, Body, UseGuards, UseInterceptors } from '@nestjs/common';
 
 import { EventsService } from './events.service';
 import { Event } from '../types/event.type';
 import { AuthGuard } from '../common/guards/auth.guard';
+import { TimingInterceptor } from '../common/interceptors/timing-interceptors';
 
-
+@UseInterceptors(TimingInterceptor)
 @Controller('events')
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
@@ -84,3 +85,4 @@ export class EventsController {
   }
   
 }
+
