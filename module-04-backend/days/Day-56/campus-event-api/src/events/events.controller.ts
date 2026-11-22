@@ -1,9 +1,9 @@
 import { Controller, Get, Post, Param, Query, Body, UseGuards, UseInterceptors } from '@nestjs/common';
 
 import { EventsService } from './events.service';
-import { Event } from '../types/event.type';
 import { AuthGuard } from '../common/guards/auth.guard';
 import { TimingInterceptor } from '../common/interceptors/timing-interceptors';
+import { CreateEventDto } from './dto/create-event.dto';
 
 @UseInterceptors(TimingInterceptor)
 @Controller('events')
@@ -72,8 +72,8 @@ export class EventsController {
   }
 @UseGuards(AuthGuard)
   @Post()
-  create(@Body() event: Event) {
-    return this.eventsService.create(event);
+  create(@Body() createEventDto: CreateEventDto) {
+    return this.eventsService.create(createEventDto);
   }
 
   @Get('pagination')

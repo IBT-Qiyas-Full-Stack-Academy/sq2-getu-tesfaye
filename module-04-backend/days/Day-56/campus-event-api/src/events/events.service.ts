@@ -1,6 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { Event } from '../types/event.type';
 import { Session } from '../types/session.type';
+import { CreateEventDto } from './dto/create-event.dto';
+import { Event } from '../types/event.type';
+
 
 @Injectable()
 export class EventsService {
@@ -124,10 +126,16 @@ export class EventsService {
     }
     return session;
   }
-  create(event: Event) {
-    this.events.push(event);
-    return event;
-  }
+  
+  create(createEventDto: CreateEventDto): Event {
+  const newEvent: Event = {
+    id: String(this.events.length + 1),
+    ...createEventDto,
+  };
+
+  this.events.push(newEvent);
+  return newEvent;
+}
 
   findCategories() {
     return this.eventCategories;
