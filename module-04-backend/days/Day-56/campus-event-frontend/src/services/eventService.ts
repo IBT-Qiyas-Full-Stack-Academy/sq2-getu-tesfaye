@@ -6,8 +6,8 @@ const API_URL = 'http://localhost:3000/api';
 export async function getEvents(): Promise<Event[]> {
     const response = await fetch(`${API_URL}/events`);
 
-    if (!response) {
+    if (!response.ok) {
         throw new Error("failed to fetch events");
     }
-    return (await response).json();
+    return  response.json();
 }
