@@ -1,0 +1,48 @@
+
+
+### Get all events
+GET http://localhost:3000/api/events
+
+### Get upcoming events
+GET http://localhost:3000/events/upcoming
+
+### Get categories
+GET http://localhost:3000/events/categories
+
+### Get published events
+GET http://localhost:3000/events/published
+
+### Get unpublished events
+GET http://localhost:3000/events/unpublished
+
+### Get events by category
+GET http://localhost:3000/events/category/Technology
+
+### Search events
+GET http://localhost:3000/events/search?keyword=cyber
+
+### Get one event
+GET http://localhost:3000/events/3
+
+### Get event sessions
+GET http://localhost:3000/events/1/sessions
+
+### Get one session
+GET http://localhost:3000/events/1/sessions/1
+
+### Pagination
+GET http://localhost:3000/events/pagination?page=1&limit=5
+
+### Create an event
+POST http://localhost:3000/events
+Content-Type: application/json
+
+{
+  "id": "6",
+  "title": "Programming Workshop",
+  "description": "Learn TypeScript",
+  "location": "Room 10",
+  "eventDate": "2027-06-15",
+  "category": "Technology",
+  "isPublished": true
+}
