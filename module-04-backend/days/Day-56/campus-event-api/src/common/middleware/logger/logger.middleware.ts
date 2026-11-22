@@ -1,10 +1,14 @@
-import { Injectable, NestMiddleware } from '@nestjs/common';
-import type { Request, Response, NextFunction } from "express";
+import { Injectable, NestMiddleware } from "@nestjs/common";
+import { Request,Response, NextFunction } from "express";
 
-@Injectable()
+@Injectable() 
 export class LoggerMiddleware implements NestMiddleware {
-  use(req: Request, res: Response, next: NextFunction) {
-    console.log("someone requested the api")
-    next();
+  use (
+    req: Request,
+    res: Response,
+    Next: NextFunction,
+  ) {
+    console.log(`${req.method} ${req.originalUrl}`);
+    Next();
   }
 }
