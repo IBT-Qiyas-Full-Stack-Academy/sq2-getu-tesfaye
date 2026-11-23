@@ -23,10 +23,14 @@ export default async function Home() {
     );
   }
   catch (error) {
+
+    console.error("full fetch error:", error);
+    console.error("fetch error cause:", error instanceof Error ? error.cause : error);
     return (
       <main>
         <h1>campus events</h1>
         <p>no response from backend</p>
+        <p>{error instanceof Error ? error.message : String(error)}</p>
       </main>
     );
   }
