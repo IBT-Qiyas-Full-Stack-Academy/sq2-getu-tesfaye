@@ -1,4 +1,5 @@
 import { getEvents } from "@/services/eventService";
+import EventCard from "@/components/EventCard";
 
 export default async function Home() {
 
@@ -11,12 +12,11 @@ export default async function Home() {
 
         {events.length === 0 ? (<p>no events found</p> ) : 
         (events.map((event) => (
-          <div key={event.id}>
-            <h3>{event.title}</h3>
-            <p>{event.description}</p>
-          </div>
-          
-
+          <EventCard 
+          key={event.id}
+          title={event.title}
+          description={event.description} />
+            
         )))}
         
       </main>
