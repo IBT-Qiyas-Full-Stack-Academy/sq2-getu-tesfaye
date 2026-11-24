@@ -13,7 +13,7 @@ export default function EventCard({
 }: EventCardProps) {
   return (
     <Link href={`/events/${id}`}>
-    <div className="aspect-square w-full max-w-72 bg-green-100 p-5 shadow-sm flex flex-col justify-center hover:shadow-lg hover:scale-105 transition-all duration-200">
+    <div className="aspect-square w-72 shrink-0 max-w-72 bg-green-100 p-5 shadow-sm flex flex-col justify-center hover:shadow-lg hover:scale-105 transition-all duration-200">
       <h3 className="text-xl font-bold text-black mb-3">
         {title}
       </h3>
