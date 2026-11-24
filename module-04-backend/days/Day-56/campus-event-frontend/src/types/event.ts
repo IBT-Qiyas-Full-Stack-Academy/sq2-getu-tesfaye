@@ -1,11 +1,11 @@
 
 export interface Event {
-    id: string;
+    id: number;
     title: string;
     description: string;
     location: string;
     eventDate: string;
     category: string
-    isPublished: Boolean;
+    isPublished: boolean;
 
 };

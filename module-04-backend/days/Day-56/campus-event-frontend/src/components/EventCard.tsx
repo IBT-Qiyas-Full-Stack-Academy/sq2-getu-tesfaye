@@ -1,13 +1,27 @@
+import Link from "next/link";
 
 type EventCardProps = {
-    title: string;
-    description: string
+    id: number;
+  title: string;
+  description: string;
 };
-export default function EventCard({title, description}: EventCardProps) {
-    return (
-        <div className="rounded-x1 border border-gray-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-2 text-x1 font-bold text-black">{title}</h3>
-            <p className="text-gray-600">{description}</p>
-        </div>
-    );
+
+export default function EventCard({
+    id,
+  title,
+  description,
+}: EventCardProps) {
+  return (
+    <Link href={`/events/${id}`}>
+    <div className="aspect-square w-full max-w-72 bg-green-100 p-5 shadow-sm flex flex-col justify-center hover:shadow-lg hover:scale-105 transition-all duration-200">
+      <h3 className="text-xl font-bold text-black mb-3">
+        {title}
+      </h3>
+
+      <p className="text-gray-600">
+        {description}
+      </p>
+    </div>
+    </Link>
+  );
 }
