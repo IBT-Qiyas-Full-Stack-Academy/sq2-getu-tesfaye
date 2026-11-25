@@ -1,4 +1,4 @@
-import { User } from "./user";
+import { User } from "./users.service";
 import { UsersRepository } from "./users.repository";
 
 export class UsersRepositoryImpl implements UsersRepository {
@@ -26,6 +26,6 @@ async updateRefreshHash(id: number, refreshHash: string | null): Promise<void> {
     if (!user) {
         return;
     }
-    user.refreshHash = refreshHash;
+    user.refreshTokenHash = refreshHash;
 }
 }

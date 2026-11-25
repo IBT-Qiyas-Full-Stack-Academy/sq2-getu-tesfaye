@@ -1,5 +1,5 @@
 
-import {User} from "./user";
+import {User} from "./users.service";
 
 export interface UsersRepository {
     findByEmail(email: string): Promise<User | null>;
