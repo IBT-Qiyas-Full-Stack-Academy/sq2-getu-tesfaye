@@ -1,0 +1,227 @@
+
+
+@baseUrl = http://localhost:3000
+
+# ==================================================
+# 1. AUTHENTICATION - LOGIN
+# ==================================================
+
+### 1. Login as ADMIN
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@campus.com",
+  "password": "Admin12345"
+}
+
+### 2. Login as ORGANIZER 1
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "organizer1@campus.com",
+  "password": "Organizer123"
+}
+
+### 3. Login as ORGANIZER 2
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "organizer2@campus.com",
+  "password": "Organizer123"
+}
+
+### 4. Login as STUDENT
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@campus.com",
+  "password": "Student12345"
+}
+
+
+# ==================================================
+# 2. AUTHENTICATION - REGISTER
+# ==================================================
+
+### 5. Register a new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "New Student",
+  "email": "newstudent@example.com",
+  "password": "NewStudent123",
+  "role": "STUDENT"
+}
+
+
+# ==================================================
+# 3. USERS - ADMIN ONLY
+# ==================================================
+
+### 6. Get all users (ADMIN)
+GET {{baseUrl}}/users
+Authorization: Bearer PASTE_ADMIN_TOKEN_HERE
+
+### 7. Get all users (STUDENT - should be forbidden)
+GET {{baseUrl}}/users
+Authorization: Bearer PASTE_STUDENT_TOKEN_HERE
+
+### 8. Get all users (No token - should be unauthorized)
+GET {{baseUrl}}/users
+
+
+# ==================================================
+# 4. EVENTS - GET EVENTS
+# ==================================================
+
+### 9. Get all published events
+GET {{baseUrl}}/events
+Authorization: Bearer PASTE_STUDENT_TOKEN_HERE
+
+### 10. Get all events as ADMIN
+GET {{baseUrl}}/events
+Authorization: Bearer PASTE_ADMIN_TOKEN_HERE
+
+
+# ==================================================
+# 5. EVENTS - CREATE
+# ==================================================
+
+### 11. Create event (ORGANIZER 1)
+POST {{baseUrl}}/events
+Authorization: Bearer PASTE_ORGANIZER1_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Campus Technology Fair",
+  "description": "A campus event showcasing technology projects",
+  "location": "Addis Ababa",
+  "startDate": "2027-02-15T09:00:00.000Z",
+  "endDate": "2027-02-15T17:00:00.000Z"
+}
+
+
+# ==================================================
+# 6. EVENTS - UPDATE
+# ==================================================
+
+### 12. Update event 101 (its owner or ADMIN)
+PATCH {{baseUrl}}/events/evt-101
+Authorization: Bearer PASTE_ORGANIZER1_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Updated Campus Technology Fair"
+}
+
+### 13. Update event 101 (ORGANIZER 2 - should be forbidden)
+PATCH {{baseUrl}}/events/evt-101
+Authorization: Bearer PASTE_ORGANIZER2_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Unauthorized Event Update"
+}
+
+### 14. Update event 101 (STUDENT - should be forbidden)
+PATCH {{baseUrl}}/events/evt-101
+Authorization: Bearer PASTE_STUDENT_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Student Unauthorized Update"
+}
+
+### 15. Update event 101 (ADMIN)
+PATCH {{baseUrl}}/events/evt-101
+Authorization: Bearer PASTE_ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Admin Updated Campus Fair"
+}
+
+
+# ==================================================
+# 7. EVENTS - DELETE
+# ==================================================
+
+### 16. Delete event 101 (ORGANIZER 1 owner or ADMIN)
+DELETE {{baseUrl}}/events/evt-101
+Authorization: Bearer PASTE_ORGANIZER1_TOKEN_HERE
+
+### 17. Delete event 101 (ORGANIZER 2 - should be forbidden)
+DELETE {{baseUrl}}/events/evt-101
+Authorization: Bearer PASTE_ORGANIZER2_TOKEN_HERE
+
+
+# ==================================================
+# 8. SESSIONS - CREATE
+# ==================================================
+
+### 18. Create session for event 101 (ORGANIZER 1)
+POST {{baseUrl}}/events/evt-101/sessions
+Authorization: Bearer PASTE_ORGANIZER1_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Introduction to Web Development",
+  "description": "Learn the fundamentals of web development",
+  "startTime": "2027-02-15T10:00:00.000Z",
+  "endTime": "2027-02-15T11:00:00.000Z",
+  "speaker": "Tech Speaker"
+}
+
+
+# ==================================================
+# 9. SESSIONS - GET
+# ==================================================
+
+### 19. Get sessions for event 101
+GET {{baseUrl}}/events/evt-101/sessions
+Authorization: Bearer PASTE_STUDENT_TOKEN_HERE
+
+
+# ==================================================
+# 10. SESSIONS - UPDATE
+# ==================================================
+
+### 20. Update session for event 101 (owner or ADMIN)
+PATCH {{baseUrl}}/events/evt-101/sessions/SESSION_ID_HERE
+Authorization: Bearer PASTE_ORGANIZER1_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "title": "Updated Web Development Session"
+}
+
+
+# ==================================================
+# 11. SESSIONS - DELETE
+# ==================================================
+
+### 21. Delete session for event 101 (owner or ADMIN)
+DELETE {{baseUrl}}/events/evt-101/sessions/SESSION_ID_HERE
+Authorization: Bearer PASTE_ORGANIZER1_TOKEN_HERE
+
+
+# ==================================================
+# 12. AUTHENTICATION TEST - INVALID TOKEN
+# ==================================================
+
+### 22. Test invalid JWT
+GET {{baseUrl}}/users
+Authorization: Bearer invalid-token-123
+
+
+# ==================================================
+# 13. AUTHENTICATION TEST - NO TOKEN
+# ==================================================
+
+### 23. Test protected route without token
+GET {{baseUrl}}/events/evt-101/sessions
