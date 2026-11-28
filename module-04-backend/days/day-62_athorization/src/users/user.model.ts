@@ -1,5 +1,5 @@
 
-import { Role } from "../common/enums/role.enums";
+import { Role } from "../common/enums/role.enum";
 
 export type User = {
   id: string;
