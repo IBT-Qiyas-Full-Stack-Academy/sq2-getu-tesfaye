@@ -1,5 +1,5 @@
 
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 
 export type Role = 'user' | 'staff';
@@ -26,9 +26,18 @@ export class UsersService {
 
   findByEmail(email: string) {
     return this.users.find((user) => user.email === email);
+
+    
   }
 
   create(data: Omit<User, 'id'>) {
+    const existingUser = this.findByEmail(data.email);
+
+    if (existingUser) {
+        throw new ConflictException('email already registerd');
+    }
+
+
     const user: User = { id: this.users.length + 1, ...data };
     this.users.push(user);
     return user;
