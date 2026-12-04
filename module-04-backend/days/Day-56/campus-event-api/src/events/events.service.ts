@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Session } from '../types/session.type';
 import { CreateEventDto } from './dto/create-event.dto';
 import { Event } from '../types/event.type';
+import { supabase } from '../supabase';
 
 
 @Injectable()
@@ -98,21 +99,29 @@ export class EventsService {
   ];
   private readonly eventCategories = ['Technology', 'Sport'];
 
-  findAll() {
-    return this.events;
+  async findAll() {
+    const { data, error } = await supabase.from('events').select('*');
+    if (error) throw new Error(error.message);
+    return data;
+
   }
   findUpcoming() {
     return this.events.filter(
       (event) => new Date(event.eventDate).getTime() > Date.now(),
     );
   }
-  findOne(id: string) {
-    const event = this.events.find((event) => event.id === id);
-    if (!event) {
+  async findOne(id: string) {
+    const { data, error } = await supabase
+      .from('events')
+      .select('*')
+      .eq('id', id)
+      .single();
+    if (error || !data) {
       throw new NotFoundException('Event not found');
     }
-    return event;
+    return data;
   }
+
   findSessions(eventId: string) {
     return this.sessions.filter((session) => session.eventId === eventId);
   }
@@ -126,16 +135,16 @@ export class EventsService {
     }
     return session;
   }
-  
-  create(createEventDto: CreateEventDto): Event {
-  const newEvent: Event = {
-    id: String(this.events.length + 1),
-    ...createEventDto,
-  };
 
-  this.events.push(newEvent);
-  return newEvent;
-}
+  async create(createEventDto: CreateEventDto) {
+    const { data, error } = await supabase
+      .from('events')
+      .insert(createEventDto)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data;
+  }
 
   findCategories() {
     return this.eventCategories;

@@ -4,37 +4,37 @@
 GET http://localhost:3000/api/events
 
 ### Get upcoming events
-GET http://localhost:3000/events/upcoming
+GET http://localhost:3000/api/events/upcoming
 
 ### Get categories
-GET http://localhost:3000/events/categories
+GET http://localhost:3000/api/events/categories
 
 ### Get published events
-GET http://localhost:3000/events/published
+GET http://localhost:3000/api/events/published
 
 ### Get unpublished events
-GET http://localhost:3000/events/unpublished
+GET http://localhost:3000/api/events/unpublished
 
 ### Get events by category
-GET http://localhost:3000/events/category/Technology
+GET http://localhost:3000/api/events/category/Technology
 
 ### Search events
-GET http://localhost:3000/events/search?keyword=cyber
+GET http://localhost:3000/api/events/search?keyword=cyber
 
 ### Get one event
-GET http://localhost:3000/events/3
+GET http://localhost:3000/api/events/1
 
 ### Get event sessions
-GET http://localhost:3000/events/1/sessions
+GET http://localhost:3000/api/events/1/sessions
 
 ### Get one session
-GET http://localhost:3000/events/1/sessions/1
+GET http://localhost:3000/api/events/1/sessions/1
 
 ### Pagination
-GET http://localhost:3000/events/pagination?page=1&limit=5
+GET http://localhost:3000/api/events/pagination?page=1&limit=5
 
 ### Create an event
-POST http://localhost:3000/events
+POST http://localhost:3000/api/events
 Content-Type: application/json
 
 {
