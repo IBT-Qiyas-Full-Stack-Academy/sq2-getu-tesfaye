@@ -7,7 +7,7 @@ export default function Navbar() {
             <div className="flex gap-4 bg-black text-white hover:text-yellow-400">
                 <Link href="/">Home</Link>
                 <Link href="/events">Events</Link>
-                <Link href="/create events">Create events</Link>
+                <Link href="/create-events">Create events</Link>
             </div>
         </nav>
     );
