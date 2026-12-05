@@ -17,7 +17,7 @@ export async function getEvents(): Promise<Event[]> {
 }
 
 // 2 Get one event by ID
-export async function getEventById(id: number): Promise<Event> {
+export async function getEventById(id: string): Promise<Event> {
     const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`)
 
     if (!response.ok) {
@@ -40,7 +40,7 @@ export async function CreateEvent(data: Omit<Event, "id">): Promise<Event> {
     return response.json();
 }
 // 5 update event
-export async function UpdateEvent(id: number, data: Partial<Event>): Promise<Event> {
+export async function updateEvent(id: string, data: Partial<Event>): Promise<Event> {
     const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`,{
         method: "PATCH",
         headers: {  "Content-Type": "application/json", authorization: `Bearer ${getToken()}` },
@@ -53,7 +53,7 @@ export async function UpdateEvent(id: number, data: Partial<Event>): Promise<Eve
     return response.json();
 }
 // 5 delete event
-export async function DeleteEvent(id: number,): Promise<void> {
+export async function deleteEvent(id: string,): Promise<void> {
     const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`,{
         method: "DELETE",
         headers: {  Authorization: `Bearer ${getToken()}`  },
@@ -90,6 +90,6 @@ export async function Register( email: string, password: string): Promise<any> {
     return response.json();
 }
 // 8 logout 
-export async function Logout() {
+export async function logout() {
     localStorage.removeItem("token");
 }

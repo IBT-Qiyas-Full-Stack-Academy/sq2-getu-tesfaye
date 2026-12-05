@@ -7,7 +7,7 @@ export default async function EventDetailPage({
 }) {
     const { id } = await params;
 
-    const event = await getEventById(Number(id));
+    const event = await getEventById((id));
 
     return (
         <main className="p-8">
