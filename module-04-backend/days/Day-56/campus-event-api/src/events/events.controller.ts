@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Param, Query, Body, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Query, Body, UseGuards, UseInterceptors } from '@nestjs/common';
 
 import { EventsService } from './events.service';
 import { AuthGuard } from '../common/guards/auth.guard';
@@ -8,7 +8,7 @@ import { CreateEventDto } from './dto/create-event.dto';
 @UseInterceptors(TimingInterceptor)
 @Controller('events')
 export class EventsController {
-  constructor(private readonly eventsService: EventsService) {}
+  constructor(private readonly eventsService: EventsService) { }
 
   @Get('upcoming')
   findUpcoming() {
@@ -29,15 +29,32 @@ export class EventsController {
   findUnpublished() {
     return this.eventsService.findUnpublished();
   }
+  @Get('pagination')
+  findPaginated(
+    @Query('page') page: string = '1',
+    @Query('limit') limit: string = '5',
+  ) {
+    return this.eventsService.findPaginated(Number(page), Number(limit));
+  }
+
 
   @Get('category/:category')
   findByCategory(@Param('category') category: string) {
     return this.eventsService.findByCategory(category);
   }
+  
 
   @Get('search')
   search(@Query('keyword') keyword: string) {
     return this.eventsService.search(keyword);
+  }
+  @Get("sort/ascending")
+  sortByDate() {
+    return this.eventsService.sortByDate();
+  }
+  @Get("sort/descending")
+  sortByDateDecending() {
+    return this.eventsService.sortByDateDescending();
   }
 
   @Get(':eventId/sessions/:sessionId')
@@ -52,37 +69,35 @@ export class EventsController {
   findSessions(@Param('eventId') eventId: string) {
     return this.eventsService.findSessions(eventId);
   }
-
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.eventsService.findOne(id);
-  }
-  @Get("sort/ascending")
-  sortByDate() {
-    return this.eventsService.sortByDate();
-  }
-  @Get("sort/descending")
-  sortByDateDecending() {
-    return this.eventsService.sortByDateDescending();
   }
 
   @Get()
   findAll() {
     return this.eventsService.findAll();
   }
-@UseGuards(AuthGuard)
+
+  
+  @UseGuards(AuthGuard)
   @Post()
   create(@Body() createEventDto: CreateEventDto) {
     return this.eventsService.create(createEventDto);
   }
 
-  @Get('pagination')
-  findPaginated(
-    @Query('page') page: string = '1',
-    @Query('limit') limit: string = '5',
-  ) {
-    return this.eventsService.findPaginated(Number(page), Number(limit));
+
+  @UseGuards(AuthGuard)
+  @Patch( ":id")
+  update(@Param('id') id: string, @Body() data: Partial<CreateEventDto>) {
+    return this.eventsService.update(id, data);
+
   }
-  
+  @UseGuards(AuthGuard)
+  @Delete( ':id')
+  remove(@Param('id') id: string,) {
+    return this.eventsService.remove(id);
+  }
+
 }
 

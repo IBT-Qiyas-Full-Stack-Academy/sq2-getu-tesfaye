@@ -146,6 +146,37 @@ export class EventsService {
     return data;
   }
 
+  async update(id: string, data: Partial<CreateEventDto>) {
+    const { data: result, error } = await supabase
+      .from('events')
+      .update(data)
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error || !result) {
+      throw new NotFoundException('Event not found');
+    }
+
+    return result;
+  }
+
+  async remove(id: string) {
+    const { data, error } = await supabase
+      .from('events')
+      .delete()
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error || !data) {
+      throw new NotFoundException('Event not found');
+    }
+
+    return { message: 'Event deleted' };
+  }
+
+
   findCategories() {
     return this.eventCategories;
   }
@@ -191,5 +222,11 @@ export class EventsService {
       limit,
       totalPages: Math.ceil(this.events.length / limit),
     };
+
+
+
+
+
+
   }
 }
