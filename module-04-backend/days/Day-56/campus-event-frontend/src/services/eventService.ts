@@ -1,10 +1,13 @@
 import { Event } from "@/types/event";
 
-
+export function getToken() {
+   return localStorage.getItem("token");
+}
 
 // 1 Get all events
 export async function getEvents(): Promise<Event[]> {
     const response = await fetch(`${"http://localhost:3000/api"}/events`);
+        
 
     if (!response.ok) {
         throw new Error("Failed to fetch events");
@@ -15,7 +18,7 @@ export async function getEvents(): Promise<Event[]> {
 
 // 2 Get one event by ID
 export async function getEventById(id: number): Promise<Event> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`);
+    const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`)
 
     if (!response.ok) {
         throw new Error("Failed to fetch event");
@@ -24,15 +27,13 @@ export async function getEventById(id: number): Promise<Event> {
     return response.json();
 }
 // 3 create event
+
 export async function CreateEvent(data: Omit<Event, "id">): Promise<Event> {
     const response = await fetch(`${"http://localhost:3000/api"}/events`, {
-        method: "Post",
-        headers: {
-            "contentType": "application/json",
-            authorization: `Bearer ${getToken()}`,
-        }
-        body: stringify.json(data);
-    })
+        method: "POST",
+        headers: { "Content-Type": "application/json", authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify(data)
+    });
     if (!response.ok) {
         throw new Error("failed to create event");
     }
@@ -42,11 +43,8 @@ export async function CreateEvent(data: Omit<Event, "id">): Promise<Event> {
 export async function UpdateEvent(id: number, data: Partial<Event>): Promise<Event> {
     const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`,{
         method: "PATCH",
-        headers: {
-            "content-type": "application/json",
-            authorization: `Bearer ${getToken()}`
-        }
-        body: JSON.StringiFy(data);
+        headers: {  "Content-Type": "application/json", authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify(data),
     });
 
     if (!response.ok) {
@@ -55,47 +53,43 @@ export async function UpdateEvent(id: number, data: Partial<Event>): Promise<Eve
     return response.json();
 }
 // 5 delete event
-export async function DeleteEvent(id: number,): Promise<Event> {
+export async function DeleteEvent(id: number,): Promise<void> {
     const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`,{
         method: "DELETE",
-        headers: {
-            "content-type": "application/json",
-            authorization: `Bearer ${getToken()}`;
-        }
-        body: JSON.stringify(data);
+        headers: {  Authorization: `Bearer ${getToken()}`  },
+        
     })
     if (!response.ok) {
-        throw new Error("failed todelete event");
+        throw new Error("failed to delete event");
     }
-    return response.json();
 }
 // 6 login
-export async function Login(email: string, password: string): Promise<Event> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events`, {
+export async function Login(email: string, password: string): Promise<any> {
+    const response = await fetch(`${"http://localhost:3000/api"}/auth/login`, {
         method: "POST",
-        headers: {
-            "content-type": "application/json",
-            Authorization: `Bearer ${getToken()}`;
-        }
-        body: JSON.stringify(data);
+        headers: {"content-type": "application/json" },
+        body: JSON.stringify({email, password}),
     })
     if (!response.ok) {
         throw new Error("failed to login");
     }
-    return response.json();
+    const result = await response.json();
+    localStorage.setItem("token", result.access_token);
+    return result;
 }
 // 7 register
-export async function Register(username: string, email: string, password: string): Promise<Event> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events`, {
+export async function Register( email: string, password: string): Promise<any> {
+    const response = await fetch(`${"http://localhost:3000/api"}/auth/register`, {
         method: "POST",
-        headers: {
-            "content-type": "application/json",
-            Authorization: `Bearer ${getToken()}`;
-        }
-        body: JSON.stringify(data);
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({email, password}),
     })
     if (!response.ok) {
         throw new Error("email already exist");
     }
     return response.json();
+}
+// 8 logout 
+export async function Logout() {
+    localStorage.removeItem("token");
 }
