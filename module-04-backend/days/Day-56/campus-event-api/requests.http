@@ -38,10 +38,10 @@ POST http://localhost:3000/api/events
 Content-Type: application/json
 
 {
-  "id": "6",
-  "title": "Programming Workshop",
+  
+  "title": "sport club",
   "description": "Learn TypeScript",
-  "location": "Room 10",
+  "location": "Room 15",
   "eventDate": "2027-06-15",
   "category": "Technology",
   "isPublished": true

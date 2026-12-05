@@ -1,24 +1,19 @@
 
-import { Module } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
-import { JwtModule } from "@nestjs/jwt";
-import { AuthService } from "./auth.service";
-import { JwtStrategy } from "./jwt.strategy";
-
+import { Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { AuthService } from './auth.service';
+import { AuthController } from './auth.controller';
 
 @Module({
-    imports: [
-        JwtModule.registerAsync({
-            inject: [ConfigService],
-            useFactory: (config: ConfigService) => ({
-                secret: config.get<string>('jwt_secret'),
-                signOptions: {
-                    expiresIn: '1hr',
-                }
-            })
-        })
-    ],
-    providers: [AuthService, JwtStrategy],
-    exports: [JwtModule, AuthService],
+  imports: [
+    JwtModule.register({
+      global: true,
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: '1d' },
+    }),
+  ],
+  controllers: [AuthController],
+  providers: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}
