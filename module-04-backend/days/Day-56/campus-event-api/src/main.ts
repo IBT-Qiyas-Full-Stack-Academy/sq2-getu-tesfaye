@@ -11,7 +11,7 @@ async function bootstrap() {
     }),
   );
   app.setGlobalPrefix('api')
-  app.enableCors({origin: 'http://localhost:4000',});
+  app.enableCors({origin:process.env.FRONTEND_URL || 'http://localhost:4000',});
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();
