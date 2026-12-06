@@ -7,12 +7,17 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('register')
-  register(@Body() body: {name: string, email: string; password: string }) {
+  register(@Body() body: { name: string; email: string; password: string }) {
     return this.authService.register(body.name, body.email, body.password);
   }
 
   @Post('login')
   login(@Body() body: { email: string; password: string }) {
     return this.authService.login(body.email, body.password);
+  }
+
+  @Post('google')
+  google(@Body() body: { credential: string }) {
+    return this.authService.googleLogin(body.credential);
   }
 }
