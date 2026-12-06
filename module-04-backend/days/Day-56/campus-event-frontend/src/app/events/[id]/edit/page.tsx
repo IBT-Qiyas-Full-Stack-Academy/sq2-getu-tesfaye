@@ -47,7 +47,7 @@ export default function EditEventPage() {
       });
       router.push("/events");
     } catch (error) {
-      setMessage("Failed to save. Are you logged in?");
+      setMessage("Failed to save. Are you admin?");
     }
   }
 
@@ -56,74 +56,90 @@ export default function EditEventPage() {
       await deleteEvent(id);
       router.push("/events");
     } catch (error) {
-      setMessage("Failed to delete. Are you logged in?");
+      setMessage("Failed to delete. Are you admin?");
     }
   }
 
+  const inputStyle =
+    "w-full border border-gray-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-purple-400 transition";
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="w-full max-w-md bg-white p-6 rounded-lg shadow">
-        <h1 className="text-2xl font-bold mb-4 text-center">Edit Event</h1>
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-8">
+      <div className="w-full max-w-xl bg-white rounded-3xl shadow-xl overflow-hidden">
+        <div className="bg-gradient-to-r from-amber-500 to-pink-500 p-6 text-center">
+          <h1 className="text-3xl font-extrabold text-white">Edit Event</h1>
+          <p className="text-amber-100 mt-1">Change or delete this event</p>
+        </div>
 
-        <input
-          className="w-full border border-gray-300 rounded p-2 mb-3"
-          placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-
-        <input
-          className="w-full border border-gray-300 rounded p-2 mb-3"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-
-        <input
-          className="w-full border border-gray-300 rounded p-2 mb-3"
-          type="date"
-          value={eventDate}
-          onChange={(e) => setEventDate(e.target.value)}
-        />
-
-        <input
-          className="w-full border border-gray-300 rounded p-2 mb-3"
-          placeholder="Location"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-        />
-
-        <input
-          className="w-full border border-gray-300 rounded p-2 mb-3"
-          placeholder="Category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        />
-
-        <label className="flex items-center gap-2 mb-4">
+        <div className="p-6 flex flex-col gap-4">
           <input
-            type="checkbox"
-            checked={isPublished}
-            onChange={(e) => setIsPublished(e.target.checked)}
+            className={inputStyle}
+            placeholder="Title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
           />
-          Published
-        </label>
 
-        <button
-          className="w-full bg-blue-600 text-white rounded p-2 mb-3 hover:bg-blue-700"
-          onClick={handleSave}
-        >
-          Save
-        </button>
+          <textarea
+            className={inputStyle}
+            rows={4}
+            placeholder="Description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
 
-        <button
-          className="w-full bg-red-600 text-white rounded p-2 hover:bg-red-700"
-          onClick={handleDelete}
-        >
-          Delete
-        </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input
+              className={inputStyle}
+              type="date"
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+            />
 
-        <p className="text-red-600 text-center mt-3">{message}</p>
+            <input
+              className={inputStyle}
+              placeholder="Category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            />
+          </div>
+
+          <input
+            className={inputStyle}
+            placeholder="Location"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+          />
+
+          <label className="flex items-center gap-3 text-gray-700">
+            <input
+              className="w-5 h-5 accent-purple-600"
+              type="checkbox"
+              checked={isPublished}
+              onChange={(e) => setIsPublished(e.target.checked)}
+            />
+            Published
+          </label>
+
+          <div className="flex gap-3">
+            <button
+              className="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl p-3 hover:opacity-90 transition"
+              onClick={handleSave}
+            >
+              Save
+            </button>
+
+            <button
+              className="flex-1 bg-red-500 text-white font-semibold rounded-xl p-3 hover:bg-red-600 transition"
+              onClick={handleDelete}
+            >
+              Delete
+            </button>
+          </div>
+
+          {message && (
+            <p className="bg-red-50 text-red-600 text-center rounded-lg p-2">{message}</p>
+          )}
+        </div>
       </div>
     </div>
   );

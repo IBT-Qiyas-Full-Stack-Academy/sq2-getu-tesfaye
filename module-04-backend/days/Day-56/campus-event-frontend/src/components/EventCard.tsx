@@ -1,6 +1,8 @@
 
-import Link from "next/link";
+"use client";
+
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type EventCardProps = {
   id: string;
@@ -16,20 +18,31 @@ export default function EventCard({ id, title, description }: EventCardProps) {
   }, []);
 
   return (
-    <div className="aspect-square w-72 shrink-0 max-w-72 bg-green-100 p-5 shadow-sm flex flex-col justify-between hover:shadow-lg hover:scale-105 transition-all duration-200">
-      <Link href={`/events/${id}`}>
-        <h3 className="text-xl font-bold text-black mb-3">{title}</h3>
-        <p className="text-gray-600">{description}</p>
+    <div className="w-72 shrink-0 bg-white rounded-2xl shadow-md overflow-hidden flex flex-col hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+      <div className="h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+      <Link href={`/events/${id}`} className="p-5 flex-1">
+        <h3 className="text-xl font-bold text-gray-800 mb-2">{title}</h3>
+        <p className="text-gray-500 line-clamp-3">{description}</p>
       </Link>
 
-      {role === "admin" && (
+      <div className="p-5 pt-0 flex gap-2">
         <Link
-          className="bg-blue-600 text-white text-center rounded p-2 hover:bg-blue-700"
-          href={`/events/${id}/edit`}
+          className="flex-1 text-center bg-indigo-600 text-white rounded-lg py-2 font-semibold hover:bg-indigo-700 transition"
+          href={`/events/${id}`}
         >
-          Edit
+          Details
         </Link>
-      )}
+
+        {role === "admin" && (
+          <Link
+            className="flex-1 text-center bg-amber-500 text-white rounded-lg py-2 font-semibold hover:bg-amber-600 transition"
+            href={`/events/${id}/edit`}
+          >
+            Edit
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

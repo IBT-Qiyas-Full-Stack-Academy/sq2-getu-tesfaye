@@ -76,6 +76,7 @@ export async function Login(email: string, password: string): Promise<any> {
     const result = await response.json();
     localStorage.setItem("token", result.access_token);
     localStorage.setItem("role", result.role);
+    window.dispatchEvent(new CustomEvent("auth-change"));
     return result;
 }
 // 7 register
@@ -91,7 +92,26 @@ export async function Register(name: string, email: string, password: string): P
     return response.json();
 }
 // 8 logout 
-export async function logout() {
+export async function Logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
+    window.dispatchEvent(new CustomEvent("auth-change"));
+}
+
+export async function loginWithGoogle(credential: string) {
+    const response = await fetch(`http://localhost:3000/api/auth/google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential }),
+    });
+
+    if (!response.ok) {
+        throw new Error("Google login failed");
+    }
+
+    const result = await response.json();
+    localStorage.setItem("token", result.access_token);
+    localStorage.setItem("role", result.role);
+    window.dispatchEvent(new CustomEvent("auth-change"));
+    return result;
 }
