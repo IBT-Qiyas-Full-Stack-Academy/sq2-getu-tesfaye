@@ -7,13 +7,14 @@ import { Register } from "../../services/eventService";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
   async function handleRegister() {
     try {
-      await Register(email, password);
+      await Register(name, email, password);
       router.push("/login");
     } catch (error) {
       setMessage("Email already exists");
@@ -24,6 +25,11 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="w-full max-w-sm bg-white p-6 rounded-lg shadow">
         <h1 className="text-2xl font-bold mb-4 text-center">Register</h1>
+
+        <input className="w-full border border-gray-300 rounded p-2 mb-3"
+        placeholder="Enter your full name"
+        value={name}
+        onChange={(e) => setName(e.target.value)} />
 
         <input
           className="w-full border border-gray-300 rounded p-2 mb-3"

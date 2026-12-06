@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Param, Query, Body, UseGuards, UseInterceptors } from '@nestjs/common';
 
 import { EventsService } from './events.service';
-import { AuthGuard } from '../common/guards/auth.guard';
+import {  RolesGuard, } from '../common/guards/role.guard';
 import { TimingInterceptor } from '../common/interceptors/timing-interceptors';
 import { CreateEventDto } from './dto/create-event.dto';
 
@@ -80,20 +80,20 @@ export class EventsController {
   }
 
   
-  @UseGuards(AuthGuard)
+  @UseGuards(RolesGuard)
   @Post()
   create(@Body() createEventDto: CreateEventDto) {
     return this.eventsService.create(createEventDto);
   }
 
 
-  @UseGuards(AuthGuard)
+  @UseGuards(RolesGuard)
   @Patch( ":id")
   update(@Param('id') id: string, @Body() data: Partial<CreateEventDto>) {
     return this.eventsService.update(id, data);
 
   }
-  @UseGuards(AuthGuard)
+  @UseGuards(RolesGuard)
   @Delete( ':id')
   remove(@Param('id') id: string,) {
     return this.eventsService.remove(id);

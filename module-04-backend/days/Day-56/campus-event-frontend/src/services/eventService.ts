@@ -75,14 +75,15 @@ export async function Login(email: string, password: string): Promise<any> {
     }
     const result = await response.json();
     localStorage.setItem("token", result.access_token);
+    localStorage.setItem("role", result.role);
     return result;
 }
 // 7 register
-export async function Register( email: string, password: string): Promise<any> {
+export async function Register(name: string, email: string, password: string): Promise<any> {
     const response = await fetch(`${"http://localhost:3000/api"}/auth/register`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({email, password}),
+        body: JSON.stringify({name, email, password}),
     })
     if (!response.ok) {
         throw new Error("email already exist");
@@ -92,4 +93,5 @@ export async function Register( email: string, password: string): Promise<any> {
 // 8 logout 
 export async function logout() {
     localStorage.removeItem("token");
+    localStorage.removeItem("role");
 }

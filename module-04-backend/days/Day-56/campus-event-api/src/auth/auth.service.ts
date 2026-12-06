@@ -8,13 +8,14 @@ import { supabase } from '../supabase';
 export class AuthService {
   constructor(private readonly jwtService: JwtService) {}
 
-  async generateToken(userId: number) {
+  async generateToken(userId: number, role: string) {
     return this.jwtService.signAsync({
       sub: userId,
+      role: role
     });
   }
 
-  async register(email: string, password: string) {
+  async register(name: string, email: string, password: string) {
     const { data: oldUser } = await supabase
       .from('users')
       .select('id')
@@ -29,7 +30,7 @@ export class AuthService {
 
     const { data, error } = await supabase
       .from('users')
-      .insert({ email, password: hashedPassword })
+      .insert({ name, email, password: hashedPassword })
       .select('id, email')
       .single();
 
@@ -54,7 +55,7 @@ export class AuthService {
       throw new UnauthorizedException('Wrong email or password');
     }
 
-    const token = await this.generateToken(user.id);
-    return { access_token: token };
+    const token = await this.generateToken(user.id, user.role);
+    return { access_token: token, name: user.name, role: user.role };
   }
 }
