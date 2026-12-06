@@ -1,4 +1,5 @@
 import { Event } from "@/types/event";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api";
 
 export function getToken() {
    return localStorage.getItem("token");
@@ -6,7 +7,7 @@ export function getToken() {
 
 // 1 Get all events
 export async function getEvents(): Promise<Event[]> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events`);
+    const response = await fetch(`${API_URL}/events`);
         
 
     if (!response.ok) {
@@ -18,7 +19,7 @@ export async function getEvents(): Promise<Event[]> {
 
 // 2 Get one event by ID
 export async function getEventById(id: string): Promise<Event> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`)
+    const response = await fetch(`${API_URL}/events/${id}`)
 
     if (!response.ok) {
         throw new Error("Failed to fetch event");
@@ -29,7 +30,7 @@ export async function getEventById(id: string): Promise<Event> {
 // 3 create event
 
 export async function CreateEvent(data: Omit<Event, "id">): Promise<Event> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events`, {
+    const response = await fetch(`${API_URL}/events`, {
         method: "POST",
         headers: { "Content-Type": "application/json", authorization: `Bearer ${getToken()}` },
         body: JSON.stringify(data)
@@ -41,7 +42,7 @@ export async function CreateEvent(data: Omit<Event, "id">): Promise<Event> {
 }
 // 5 update event
 export async function updateEvent(id: string, data: Partial<Event>): Promise<Event> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`,{
+    const response = await fetch(`${API_URL}/events/${id}`,{
         method: "PATCH",
         headers: {  "Content-Type": "application/json", authorization: `Bearer ${getToken()}` },
         body: JSON.stringify(data),
@@ -54,7 +55,7 @@ export async function updateEvent(id: string, data: Partial<Event>): Promise<Eve
 }
 // 5 delete event
 export async function deleteEvent(id: string,): Promise<void> {
-    const response = await fetch(`${"http://localhost:3000/api"}/events/${id}`,{
+    const response = await fetch(`${API_URL}/events/${id}`,{
         method: "DELETE",
         headers: {  Authorization: `Bearer ${getToken()}`  },
         
@@ -65,7 +66,7 @@ export async function deleteEvent(id: string,): Promise<void> {
 }
 // 6 login
 export async function Login(email: string, password: string): Promise<any> {
-    const response = await fetch(`${"http://localhost:3000/api"}/auth/login`, {
+    const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: {"content-type": "application/json" },
         body: JSON.stringify({email, password}),
@@ -81,7 +82,7 @@ export async function Login(email: string, password: string): Promise<any> {
 }
 // 7 register
 export async function Register(name: string, email: string, password: string): Promise<any> {
-    const response = await fetch(`${"http://localhost:3000/api"}/auth/register`, {
+    const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({name, email, password}),
