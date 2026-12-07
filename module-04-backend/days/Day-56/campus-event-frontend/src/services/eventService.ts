@@ -57,7 +57,7 @@ export async function updateEvent(id: string, data: Partial<Event>): Promise<Eve
 export async function deleteEvent(id: string,): Promise<void> {
     const response = await fetch(`${API_URL}/events/${id}`,{
         method: "DELETE",
-        headers: {  Authorization: `Bearer ${getToken()}`  },
+        headers: {  Authorization: `Bearer ${getToken()}`},
         
     })
     if (!response.ok) {
@@ -100,7 +100,7 @@ export async function Logout() {
 }
 
 export async function loginWithGoogle(credential: string) {
-    const response = await fetch(`http://localhost:3000/api/auth/google`, {
+    const response = await fetch(`${API_URL}/auth/google`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential }),
