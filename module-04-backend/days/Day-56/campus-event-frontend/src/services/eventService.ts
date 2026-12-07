@@ -1,5 +1,7 @@
 import { Event } from "@/types/event";
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api";
+const API_URL =
+    process.env.NEXT_PUBLIC_API_URL ||
+    "https://sq2-getu-tesfaye.onrender.com/api";
 
 export function getToken() {
    return localStorage.getItem("token");
