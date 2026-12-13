@@ -3,7 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
-
+import { AllExceptionsFilter } from './common/filters/all-exception.filters';
 
 import { AppModule } from './app.module';
 
@@ -34,6 +34,8 @@ async function bootstrap() {
       transform: true,
     }),
   );
+  app.useGlobalFilters(new AllExceptionsFilter())
+  
   // Server port
   const port = Number(config.get('PORT', '3000'));
 
