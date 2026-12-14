@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import { AllExceptionsFilter } from './common/filters/all-exception.filters';
 
 import { AppModule } from './app.module';
+import { TransformInterceptor } from './common/interceptors/transform-interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -35,6 +36,7 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new AllExceptionsFilter())
+  app.useGlobalInterceptors(new TransformInterceptor())
   
   // Server port
   const port = Number(config.get('PORT', '3000'));
