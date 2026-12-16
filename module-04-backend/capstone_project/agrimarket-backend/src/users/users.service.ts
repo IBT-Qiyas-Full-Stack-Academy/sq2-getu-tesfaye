@@ -75,6 +75,9 @@ export class UsersService implements OnModuleInit {
   findAll(): SafeUser[] {
     return [...this.users.values()].map((user) => this.toSafeUser(user));
   }
+  exists(id: string) :boolean {
+    return this.users.has(id);
+  }
 
   private toSafeUser(user: User): SafeUser {
     return {

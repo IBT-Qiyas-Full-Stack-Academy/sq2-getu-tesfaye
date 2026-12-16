@@ -39,4 +39,7 @@ export class AuthService {
 
     return { accessToken, user: this.usersService.findById(user.id) };
   }
+  me(userId: string): SafeUser {
+    return this.usersService.findById(userId);
+  }
 }
