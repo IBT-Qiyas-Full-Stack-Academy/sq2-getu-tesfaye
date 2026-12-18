@@ -9,6 +9,8 @@ import { RolesGuard } from './auth/guards/roles.guard';
 import { RequestLoggerMiddleware } from './common/middleware/request-logger-middleware';
 import { HealthController } from './health.controller';
 import { UsersModule } from './users/users.module';
+import { ProductsModule } from './products/products.module';
+import { OrdersModule } from './orders/order.module';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { UsersModule } from './users/users.module';
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
     UsersModule,
     AuthModule,
+    ProductsModule,
+    OrdersModule
   ],
   controllers: [HealthController],
   providers: [

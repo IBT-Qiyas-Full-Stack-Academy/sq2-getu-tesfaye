@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -103,5 +104,14 @@ export class ProductsService {
     }
 
     this.products.delete(id);
+  }
+    reduceStock(id: string, amount: number): void {
+    const product = this.findOne(id);
+
+    if (product.quantity < amount) {
+      throw new BadRequestException('Not enough stock');
+    }
+
+    product.quantity -= amount;
   }
 }
