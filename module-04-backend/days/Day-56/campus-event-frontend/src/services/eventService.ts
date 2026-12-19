@@ -1,7 +1,7 @@
 import { Event } from "@/types/event";
 const API_URL =
     process.env.NEXT_PUBLIC_API_URL ||
-    "https://sq2-getu-tesfaye.onrender.com/api";
+    "http://localhost:3000/api";
 
 export function getToken() {
    return localStorage.getItem("token");
@@ -102,7 +102,7 @@ export async function Logout() {
 }
 
 export async function loginWithGoogle(credential: string) {
-    const response = await fetch(`${API_URL}/auth/google`, {
+    const response = await fetch(`${"http://localhost:3000/api"}/auth/google`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential }),

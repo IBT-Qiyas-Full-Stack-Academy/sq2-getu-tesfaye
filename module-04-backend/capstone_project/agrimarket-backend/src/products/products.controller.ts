@@ -1,5 +1,6 @@
 
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -9,6 +10,8 @@ import {
   Patch,
   Post,
   Query,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth-user.interface';
 import { CurrentUser } from '../auth/decorators/current-user.decorators';
@@ -19,6 +22,7 @@ import { SearchProductsDto } from './dto/search-products.dto';
 import { UpdateProductDto } from './dto/update-products.dto';
 import type { Product } from './product.model';
 import { ProductsService } from './products.service';
+import { UploadOptions } from '../file-upload/upload-options';
 
 @Controller('products')
 export class ProductsController {
@@ -48,6 +52,19 @@ export class ProductsController {
     @CurrentUser() user: AuthUser,
   ): Product {
     return this.productsService.update(id, dto, user);
+  }
+  @Post(':id/image')
+  @Roles(Role.Farmer)
+  @UseInterceptors(FileInterceptor('image', UploadOptions))
+  uploadImage(
+    @Param('id', ParseUUIDPipe) id: string,
+    @UploadedFile() file: Express.Multer.File | undefined,
+    @CurrentUser() user: AuthUser,
+  ): Promise<Product> {
+    if (!file) {
+      throw new BadRequestException('send one image in the field')
+    }
+    return this.productsService.setImage(id, user, file);
   }
 
   @Delete(':id')

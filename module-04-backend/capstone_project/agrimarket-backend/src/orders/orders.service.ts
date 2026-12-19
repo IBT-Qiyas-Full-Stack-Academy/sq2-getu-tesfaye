@@ -11,7 +11,7 @@ import { ProductsService } from '../products/products.service';
 import { Role } from '../users/user-role.enum';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrderStatus } from './order-status.enum';
-import { Order } from './order.model';
+import type { Order } from './order.model';
 
 @Injectable()
 export class OrdersService {
@@ -32,7 +32,7 @@ export class OrdersService {
   constructor(private readonly productsService: ProductsService) {}
 
   create(dto: CreateOrderDto, buyerId: string): Order {
-    const product = this.productsService.findOne(dto.productId);
+    const product = this.productsService.findOne(dto.product);
 
     if (product.quantity < dto.quantity) {
       throw new BadRequestException('Not enough stock');

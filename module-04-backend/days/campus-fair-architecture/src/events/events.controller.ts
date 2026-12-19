@@ -15,44 +15,41 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { RolesGuard } from '../auth/roles.guard';
-import { Roles } from '../auth/roles.decorator';
-import { EventsService } from './events.service';
-import { CreateEventDto } from './dto/create-event.dto';
-import { UpdateEventDto } from './dto/update-event.dto';
+
 import { posterOptions } from './poster.config';
+import type { Request, Response } from 'express';
+
+type AuthenticatedRequest = Request & { user: any };
 
 @Controller('events')
-@UseGuards(JwtAuthGuard, RolesGuard)
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
   @Get()
-  findAll(@Req() req) {
+  findAll(@Req() req: AuthenticatedRequest) {
     return this.eventsService.findAll(req.user);
   }
 
   @Get(':id')
-  findOne(@Req() req, @Param('id') id: string) {
+  findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.eventsService.findOne(req.user, id);
   }
 
   @Post()
   @Roles('ADMIN', 'ORGANIZER')
-  create(@Req() req, @Body() dto: CreateEventDto) {
+  create(@Req() req: AuthenticatedRequest, @Body() dto: CreateEventDto) {
     return this.eventsService.create(req.user, dto);
   }
 
   @Patch(':id')
   @Roles('ADMIN', 'ORGANIZER')
-  update(@Req() req, @Param('id') id: string, @Body() dto: UpdateEventDto) {
+  update(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: UpdateEventDto) {
     return this.eventsService.update(req.user, id, dto);
   }
 
   @Delete(':id')
   @Roles('ADMIN', 'ORGANIZER')
-  remove(@Req() req, @Param('id') id: string) {
+  remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.eventsService.remove(req.user, id);
   }
 
@@ -60,7 +57,7 @@ export class EventsController {
   @Roles('ADMIN', 'ORGANIZER')
   @UseInterceptors(FileInterceptor('file', posterOptions))
   uploadPoster(
-    @Req() req,
+    @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @UploadedFile() file: Express.Multer.File,
   ) {
@@ -71,7 +68,7 @@ export class EventsController {
   }
 
   @Get(':id/poster')
-  async getPoster(@Req() req, @Param('id') id: string, @Res() res) {
+  async getPoster(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Res() res: Response) {
     const posterPath = await this.eventsService.getPosterPath(req.user, id);
     return res.sendFile(posterPath);
   }

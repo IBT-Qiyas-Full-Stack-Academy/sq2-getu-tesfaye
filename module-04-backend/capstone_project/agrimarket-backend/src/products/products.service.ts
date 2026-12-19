@@ -93,6 +93,7 @@ export class ProductsService {
 
     return product;
   }
+  
 
   remove(id: string, user: AuthUser): void {
     const product = this.findOne(id);
