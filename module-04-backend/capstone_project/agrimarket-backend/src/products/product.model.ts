@@ -8,5 +8,6 @@ export interface Product {
   location: string;
   description?: string;
   farmerId: string;
+  imageUrl?: string;
   createdAt: Date;
 }

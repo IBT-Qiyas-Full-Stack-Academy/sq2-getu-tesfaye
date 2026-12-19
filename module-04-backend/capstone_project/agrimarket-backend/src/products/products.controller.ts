@@ -13,16 +13,17 @@ import {
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import type { AuthUser } from '../auth/auth-user.interface';
 import { CurrentUser } from '../auth/decorators/current-user.decorators';
 import { Roles } from '../auth/decorators/roles.decorators';
+import { uploadOptions } from '../file-upload/upload-options';
 import { Role } from '../users/user-role.enum';
 import { CreateProductDto } from './dto/create-products.dto';
 import { SearchProductsDto } from './dto/search-products.dto';
 import { UpdateProductDto } from './dto/update-products.dto';
 import type { Product } from './product.model';
 import { ProductsService } from './products.service';
-import { UploadOptions } from '../file-upload/upload-options';
 
 @Controller('products')
 export class ProductsController {
@@ -53,18 +54,19 @@ export class ProductsController {
   ): Product {
     return this.productsService.update(id, dto, user);
   }
+
   @Post(':id/image')
   @Roles(Role.Farmer)
-  @UseInterceptors(FileInterceptor('image', UploadOptions))
+  @UseInterceptors(FileInterceptor('image', uploadOptions))
   uploadImage(
     @Param('id', ParseUUIDPipe) id: string,
     @UploadedFile() file: Express.Multer.File | undefined,
     @CurrentUser() user: AuthUser,
   ): Promise<Product> {
     if (!file) {
-      throw new BadRequestException('send one image in the field')
+      throw new BadRequestException('Send one image in the field named image');
     }
-    return this.productsService.setImage(id, user, file);
+    return this.productsService.setImage(id, file, user);
   }
 
   @Delete(':id')

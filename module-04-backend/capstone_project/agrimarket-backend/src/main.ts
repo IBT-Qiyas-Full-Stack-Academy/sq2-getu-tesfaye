@@ -7,9 +7,12 @@ import { AllExceptionsFilter } from './common/filters/all-exception.filters';
 
 import { AppModule } from './app.module';
 import { TransformInterceptor } from './common/interceptors/transform-interceptor';
+import { join } from 'path';
+import { NestExpressApplication } from '@nestjs/platform-express';
+
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   const logger = new Logger('main');
 
@@ -25,6 +28,14 @@ async function bootstrap() {
       'http://localhost:4000',
     ),
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'PUT'],
+  });
+
+  app.useStaticAssets(join(process.cwd(), 'uploads'), {
+    prefix: '/uploads/',
+    index: false,
+    setHeaders: (response) => {
+      response.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    },
   });
 
   // Validation

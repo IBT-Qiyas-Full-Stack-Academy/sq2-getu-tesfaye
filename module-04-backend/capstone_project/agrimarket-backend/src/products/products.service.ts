@@ -11,10 +11,14 @@ import { CreateProductDto } from './dto/create-products.dto';
 import { SearchProductsDto } from './dto/search-products.dto';
 import { UpdateProductDto } from './dto/update-products.dto';
 import { Product } from './product.model';
+import { UploadsService } from '../file-upload/uploads.service';
 
 @Injectable()
 export class ProductsService {
   private readonly products = new Map<string, Product>();
+  constructor(
+    private readonly uploadsService: UploadsService,
+  ) {}
 
   create(dto: CreateProductDto, farmerId: string): Product {
     const product: Product = {
@@ -91,6 +95,21 @@ export class ProductsService {
     if (dto.location !== undefined) product.location = dto.location;
     if (dto.description !== undefined) product.description = dto.description;
 
+    return product;
+  }
+
+    async setImage(
+    id: string,
+    file: Express.Multer.File,
+    user: AuthUser,
+  ): Promise<Product> {
+    const product = this.findOne(id);
+
+    if (product.farmerId !== user.id) {
+      throw new ForbiddenException('You can change only your own products');
+    }
+
+    product.imageUrl = await this.uploadsService.saveImage(file);
     return product;
   }
   
