@@ -7,11 +7,13 @@ import {
 } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { AuthUser } from '../auth/auth-user.interface';
+import { SocketsGateway } from '../socket/sockets.gateway';
 import { ProductsService } from '../products/products.service';
 import { Role } from '../users/user-role.enum';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrderStatus } from './order-status.enum';
-import type { Order } from './order.model';
+import { Order } from './order.model';
+
 
 @Injectable()
 export class OrdersService {
@@ -29,7 +31,10 @@ export class OrdersService {
     [OrderStatus.Cancelled]: [],
   };
 
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(
+    private readonly productsService: ProductsService,
+    private readonly socketsGateway: SocketsGateway,
+  ) {}
 
   create(dto: CreateOrderDto, buyerId: string): Order {
     const product = this.productsService.findOne(dto.product);
@@ -52,6 +57,8 @@ export class OrdersService {
       updatedAt: new Date(),
     };
     this.orders.set(order.id, order);
+
+    this.socketsGateway.sendToUser(order.farmerId, 'order:new', order);
     return order;
   }
 
@@ -104,6 +111,9 @@ export class OrdersService {
 
     order.status = newStatus;
     order.updatedAt = new Date();
+
+    const otherUserId = isFarmer ? order.buyerId : order.farmerId;
+    this.socketsGateway.sendToUser(otherUserId, 'order:updated', order);
     return order;
   }
 }

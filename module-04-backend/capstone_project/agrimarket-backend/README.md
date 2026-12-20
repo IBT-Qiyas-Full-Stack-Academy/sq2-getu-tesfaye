@@ -1,132 +1,208 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+# NestJS Backend API – Project Documentation
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 1. Project Overview
 
-## Description
+This project is a REST API developed using **NestJS and TypeScript**. It provides functionality for user authentication, user management, product management, and order management.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 2. Technologies Used
 
-## Project setup
+- NestJS
+- TypeScript
+- Node.js
+- JWT Authentication
+- DTO Validation
+- Guards and Role-Based Authorization
+- Postman
+- Git and GitHub
 
-```bash
-$ npm install
+## 3. Project Modules
+
+| Module | Responsibility |
+|---|---|
+| Auth | User registration and login |
+| Users | User management |
+| Products | Create, view, search, update, and delete products |
+| Orders | Manage customer orders |
+
+## 4. Application Architecture
+
+The application follows this request flow:
+
+```text
+Client (Postman)
+      |
+      v
+Controller
+      |
+      v
+DTO Validation
+      |
+      v
+Service
+      |
+      v
+Response
 ```
 
-## Compile and run the project
+- **Controller:** Handles HTTP requests and responses.
+- **DTO:** Defines and validates incoming request data.
+- **Service:** Contains the application's business logic.
+- **Guard:** Protects endpoints and checks user permissions.
+- **Module:** Organizes related controllers and services.
 
-```bash
-# development
-$ npm run start
 
-# watch mode
-$ npm run start:dev
 
-# production mode
-$ npm run start:prod
-```
 
-## Run tests
 
-```bash
-# unit tests
-$ npm run test
 
-# e2e tests
-$ npm run test:e2e
+## 5. Authentication and Authorization ////// AGRIMARKET connect farmer with buyyer
 
-# test coverage
-$ npm run test:cov
-```
+1. A user registers with their information.
+2. The user logs in using email and password.
+3. The server generates a JWT access token.
+4. The client sends the token with protected requests.
+5. Guards verify authentication and authorization.
+6. Role-based access controls what each user can do.
 
-## Deployment
+Example roles:
+- Farmer
+- Buyer
+- Admin
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## 6. Main Features
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Authentication
+- User registration
+- User login
+- JWT access token
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+### Users
+- User information management
+- Protected user endpoints
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Products
+- Create products-farmer and admin
+- View all products -all
+- Search and filter products
+- View a single product
+- Update products-admin and farmer
+- Delete products-farmer
+- Check product ownership
+ORDER PRODUCT: BUYER
 
-## Observability
+### Orders
+- Create orders
+- View orders
+- Update order information or status
+- Manage order access and permissions
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+## 7. API Testing with Postman
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+Testing workflow:
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+1. Start the NestJS server.
+2. Register a user.
+3. Log in.
+4. Copy the access token.
+5. Select **Authorization → Bearer Token** in Postman.
+6. Test protected API endpoints.
+7. Verify the response and HTTP status codes.
 
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+## 8. Important HTTP Status Codes
 
-```bash
-$ npx @nestjs/observe link
-```
+| Status | Meaning |
+|---|---|
+| 200 | Request successful |
+| 201 | Resource created |
+| 400 | Bad request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Resource not found |
+| 500 | Internal server error |
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+## 9. What I Learned
 
-Or do it by hand:
+- Building REST APIs with NestJS.
+- Structuring backend applications with modules.
+- Separating controllers and services.
+- Implementing JWT authentication.
+- Implementing role-based authorization.
+- Validating incoming data with DTOs.
+- Testing APIs using Postman.
+- Collaborating using Git and GitHub.
 
-```bash
-$ npm install @nestjs/observe
-```
+## 10. Conclusion
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+This project helped me develop practical backend development skills using NestJS. I learned how to build structured REST APIs, secure endpoints, manage application logic, and test API functionality.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+**Request Flow:** Client → Controller → DTO Validation → Service → Response.
 
-## Resources
 
-Check out a few resources that may come in handy when working with NestJS:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
 
-## Support
+## register
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+{ "name": "Abebe", 
+"email": "abebe@test.com", 
+"password": "Farmer123", 
+"role": "farmer" }
 
-## Stay in touch
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## login
+"email": "abebe@test.com",
+ "password": "Farmer123"
 
-## License
+ ## products //////////
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+ { "name": "Teff",
+  "category": "grain",
+   "price": 120.5, 
+   "quantity": 50,
+    "location": "Adama" }
+
+## :id 
+
+## patch : update selected things
+{
+  "quantity": 100
+}
+
+## delete
+
+## put : update all things
+
+{
+  "name": "White Teff",
+  "category": "grain",
+  "price": 150,
+  "quantity": 80,
+  "location": "Adama",
+  "description": "High-quality teff"
+}
+
+
+## orders //////////
+
+## register 
+
+{
+  "name": "Abebe Buyer",
+  "email": "buyer@example.com",
+  "password": "Password123",
+  "role": "buyer"
+}
+
+## login 
+{
+  "email": "buyer@example.com",
+  "password": "Password123"
+}
+
+##  product id
+{
+  "productId": "aa24ae18-098c-44ed-b812-b019cf3b9498",
+  "quantity": 5
+}
+
+

@@ -9,14 +9,14 @@ import { AppModule } from './app.module';
 import { TransformInterceptor } from './common/interceptors/transform-interceptor';
 import { join } from 'path';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { SocketIoAdapter } from './socket/socket-io.adapter';
 
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-
   const logger = new Logger('main');
-
   const config = app.get(ConfigService);
+  const corsOrigin = config.get<string>('CORS_ORIGIN', 'http://localhost:3001')
 
   // Security
   app.use(helmet());
@@ -48,6 +48,7 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new AllExceptionsFilter())
   app.useGlobalInterceptors(new TransformInterceptor())
+  app.useWebSocketAdapter(new SocketIoAdapter(app, corsOrigin));
   
   // Server port
   const port = Number(config.get('PORT', '3000'));
